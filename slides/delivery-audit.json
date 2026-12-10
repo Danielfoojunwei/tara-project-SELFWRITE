@@ -1,0 +1,22 @@
+{
+  "revision": "3XCXx1gfVlY9Ng",
+  "slide_count": 12,
+  "opening_slides_rebuilt": 5,
+  "order_preserved": true,
+  "later_seven_slides_unchanged": true,
+  "rendered_pages": 12,
+  "structural_issues": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "repairs": [
+    "Risk definition no longer overlaps respondent footnote",
+    "Backward-chain first label fits on one line",
+    "Historical setup and result fit in separate columns"
+  ],
+  "review": "All12rendered slides; individual opening slides inspected. No measurement or experiment changed.",
+  "pdf_sha256": "2d5d42ccbe3b6f640ec26cf4d4c21d91ff2dd1c6b79961b9d3e811fb59bcd4c5"
+}

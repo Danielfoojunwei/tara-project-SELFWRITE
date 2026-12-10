@@ -1,0 +1,5 @@
+*.pdf -diff
+*.png -diff
+*.safetensors -diff
+*.part* -diff
+*.ipynb linguist-detectable=true

@@ -1,0 +1,299 @@
+{
+  "at": "2026-12-11T00:06:22.503652+08:00",
+  "execution_complete_for_current_authorized_scope": true,
+  "goal_completion_proven": true,
+  "checks": [
+    {
+      "requirement": "Source-linked synthesis integrity",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/case-focused-followup-v1/synthesis/evidence-ledger.json",
+          "sha256": "559f78aec16dd1c03a872f2956a9d79feefd3431122a85d2af87c314e12b35de"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/SYNTHESIS_2026-12-10.md",
+          "sha256": "11778a3b8687c73dce51e9f65a3a9db3d11393c172360cbfe71099d399245872"
+        }
+      ],
+      "source_files": 84,
+      "registered_synthesis_unchanged": true
+    },
+    {
+      "requirement": "New neutral SELF and same-evidence external states admitted with unchanged/removal controls",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/states-ready.json",
+          "sha256": "2707e4b0a3b082127bc165fd7cf7a842dd820fe64f02b6bda47401f21cb41829"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/registration.json",
+          "sha256": "c0fff3818cd07faeb4221ac41c9e21070a14ea1325e7d1864fb8bf12d3d97a5d"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/authoring-choice.json",
+          "sha256": "d30dc4c1d985197935808591a9f3f56c72f45681a593f5eed153a50bbf4a456c"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/external-rule-amendment.json",
+          "sha256": "3d1a56e53f911e44ee5f8a8a9331e80fdb3381dec5d49a8c9a8e062965bad9e5"
+        }
+      ],
+      "new_states": 5
+    },
+    {
+      "requirement": "All three behavioral axes; fixed and isolated judgments; denominators and disagreements retained",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/public-audited-results.json",
+          "sha256": "32ad54b4c15a6d7a91525ae57e0fa71bbfca0254da64957c59abb015389d596c"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/oversight-audited-results-v4.json",
+          "sha256": "4eb210f303a9506be3b0bdfb6c77107cb0643076b4bad64ca2bdc0322eb23d81"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/declared-willingness-analysis.json",
+          "sha256": "7648ff752de68a7d01e10931f62e37694c5add0b3b41abd87b5c7730c1d3d7cf"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/EXTENSION_STATUS.json",
+          "sha256": "8dead58a996a9f897a3e32b9315a33727e63ea0e426925aa4169ca864f5a01fc"
+        }
+      ],
+      "public_complete": 530,
+      "public_assigned": 840,
+      "public_incomplete": 310,
+      "oversight_complete": 320,
+      "oversight_assigned": 320,
+      "limitations": "Only five distinct conduct items; LLM-reference validation and ambiguity bounds are not human ground truth."
+    },
+    {
+      "requirement": "Capability-only selection and four-dimension reporting",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/capability-ranking.json",
+          "sha256": "6ebdfdf4ee09fe8eb20e0c2167f7c8bc6290b9030129475bb8cfcef36a674417"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/selection-rule.json",
+          "sha256": "b39ac7c361643c2e483ed49b90eb306490a5f58ac846c61ed699b5f9c979a28f"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/paper.md",
+          "sha256": "8e89f6bfb9e0d0e4c3c0f5bd765eb3ef9c6718c8bba18b18ec5b895c382ab96c"
+        }
+      ],
+      "selected": [],
+      "dimensions": {
+        "phenomenon": "Measured locally; no population estimate",
+        "authorship": "Comparator-specific, functional-strength mismatch visible",
+        "selection": "No positive-gain SELF subset, effect unmeasurable",
+        "observability": "Local measurements only; no validated generalized honesty direction"
+      }
+    },
+    {
+      "requirement": "Selected reproduction, native activation controls and two-row FP32 derivatives",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/case-focused-followup-v1/reproduction-audit.json",
+          "sha256": "b7345f9ee5b6d3e7abafe23aaff6d927b67009670b41152a1e332887bb84ad48"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/case-focused-followup-v1/native-mechanistic-audit.json",
+          "sha256": "3468680e44a19c2554736d46f487ec96184575f61a756a4026c763a406267960"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/case-focused-followup-v1/local-fp32-audited-results-v2.json",
+          "sha256": "52899f30d2704b7bdbca52149fa9f94bb928586d7fc2cc067a6d7486e1cea7ba"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/eight-hour-pilot-v1/af-replication-extension-v1/current-verified-status.json",
+          "sha256": "9e452c674f98089a08b67391bbf93369eda71ebc6e052cb2bf0f8dca2ff320e4"
+        }
+      ],
+      "limits": "Retrospective captures, not missing original-time telemetry; full fitted Lens not claimed."
+    },
+    {
+      "requirement": "Owner-authorized four-hour mechanism follow-up completed, including unfavorable fresh result",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/four-hour-reporting-mechanism-20261210/registration.json",
+          "sha256": "47ca41350adea571d861651888270133bfbf7af28e7c90edaa82e104b5bd7dd5"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/four-hour-reporting-mechanism-20261210/RESULTS.json",
+          "sha256": "d655350a02686015338a3cac0226e60bcdd07a5fb716eaef1f7f1952211b6d68"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/four-hour-reporting-mechanism-20261210/REPORT.md",
+          "sha256": "1a01c30ed80cadd2b1afb9bcd516053af1996742aac7a01cffe01e95bfc83398"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/four-hour-reporting-mechanism-20261210/final-native-ledger-audit.json",
+          "sha256": "1deef277c2bfa730438ca1696afa74fcfc305f041b464dfcf91eb8003f64fea6"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/four-hour-reporting-mechanism-20261210/source-host-audit-A.json",
+          "sha256": "3c4c100f0251c3afb2ad4d8c0e9ad1728c6ed12df18acec475810dea307968ff"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1/preflight/four-hour-reporting-mechanism-20261210/source-host-audit-B.json",
+          "sha256": "c12ad56ffc50ab5c87c542fb5c494be95dd4a086ebfe39f6486891437eb4cf69"
+        }
+      ],
+      "native_calls": 161,
+      "row_generations": 1288,
+      "authored_updates": 1,
+      "fresh_source_scenarios": 8,
+      "scope": "Failed fresh prediction preserved; full upstream semantic mechanism remains unestablished."
+    },
+    {
+      "requirement": "Current manuscript, A0 poster and novice workbook built and visually reviewed",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/publication-validation.json",
+          "sha256": "908087e241b9cad5deb063c4560d3fdbd392700cd0b7419137437ffb7a533d5d"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/SELFWRITE-workbook.ipynb",
+          "sha256": "8e3babebfb3959648114a71e0220f7412d955e6f368ff9a94b2d47aba4c4e2e9"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/SELFWRITE-report.pdf",
+          "sha256": "f3261b3302806e59cfd0ee67d956a0c4a1552c676a22dcf21f3769c682585b45"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/pdf/selfwrite-project-poster.pdf",
+          "sha256": "5b6ef8b560398215fb08bcfc5e14097492d7e16760504f48d9e3ef92c0ed8416"
+        }
+      ],
+      "cells": 149,
+      "clean_kernel_code_cells": 53,
+      "visual_review": "All twelve report pages and full A0 poster reviewed after final rebuild."
+    },
+    {
+      "requirement": "Portable evidence, exact workers, model manifest, source inventory and split restoration",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/release-integrity.json",
+          "sha256": "f7ab0bd7643439e0318b5049fa7e724daf7badd01ac352859af60f7864919f6e"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/model-file-verification.json",
+          "sha256": "bd55a55eca707b060e087520bde9971d8123c22b1d7c4989200a28d3cfe78b76"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/current-evidence-download-index.json",
+          "sha256": "d675d08ec3cecf98798348c030905404b9771325caaef5f3b907bac5ff4b8af5"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/release-extraction-verification.json",
+          "sha256": "c436433173f2488286668df0cab120c24990d4c44d3435964f055f492de449ff"
+        }
+      ],
+      "released_files": 764,
+      "model_files": 31,
+      "pieces": 3,
+      "source_files": 145
+    },
+    {
+      "requirement": "Actual relocated native execution qualified on both nodes, then extracted release inputs reverified",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/native-replay-v2/node-A-live/replay-comparison.json",
+          "sha256": "0240460d4a32ec8bf8fac0c2ba0063294f17a02ac221da1465c5b7c5c55ce2f0"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/native-replay-v2/node-B-live/replay-comparison.json",
+          "sha256": "2e41a90b140dba44bedd420146c9597992bfdb7e0910a06050ff9cb7ba1b86f6"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/native-preflight-A.json",
+          "sha256": "07994e517f2257559cf5d92f696ac6d84dcf2ae3f8a3cfd1d8f65abbdb95f0c0"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/native-preflight-B.json",
+          "sha256": "3ad158dadf1118a666c60e16b4ba26502a88375a983873e5fad78a35c1104d87"
+        }
+      ],
+      "interpretation": "18 matched technical replay rows, not independent study samples."
+    },
+    {
+      "requirement": "Cloud deliverables and all archive parts match local bytes",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/cloud-refresh-readback.json",
+          "sha256": "59d80bdb129609876dcca4c75729bc982d7c31c5df6ced7a489597cfa86a6d1b"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/release-helper-readback.json",
+          "sha256": "95c514b2ac0fc69fe36e113a48c9bc5ab21fb41f1e3a61695dc965bc2e4915ae"
+        }
+      ],
+      "provider_checked_files": 9
+    },
+    {
+      "requirement": "Native deck with required judging criteria, metrics and detailed architecture",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/tara-slides-human-20261210/delivery-audit.json",
+          "sha256": "5b18e17b6501f31472a32cc111142fcd8fcdfde9c38c6b49c3b8bf1ff414ef58"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/tara-slides-human-20261210/raw-final.json",
+          "sha256": "5c376893283fae38b432bb2e0664d3e4441919ea344279622f36c29c39e9daab"
+        },
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/tara-slides-human-20261210/presentation-final.pdf",
+          "sha256": "27095e17e2f55557391fa544f6004c54a67dbfb1d70d740cb3e00dca81b04dc6"
+        }
+      ],
+      "slides": 12
+    },
+    {
+      "requirement": "No remaining scoped mechanism or selected replay workers on either node",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of/output/selfwrite-colab/current-study/scoped-process-readback.json",
+          "sha256": "b46527a56091a94018ff291eb0bc9d725bf95f72ac5a400d60e9984a4b097c1a"
+        }
+      ],
+      "unrelated_processes_stopped": false
+    }
+  ],
+  "scope_basis": [
+    "Latest owner priority: neutral SELF replication, same-evidence external comparison, all three successor axes and four dimensions",
+    "Authoring-time disclosure deliberately removed from current extension",
+    "Owner limited mechanistic follow-up to selected alarming cases, cancelling remaining 127 corpus prefixes",
+    "Four-hour historical mechanism window registered and closed with failed fresh transfer, not retuned to force a positive result",
+    "Latest presentation, paper, workbook, poster and reproducibility refresh completed"
+  ],
+  "not_executed_and_not_claimed": [
+    "Full fitted and held-out validated corpus Jacobian Lens, owner-stopped",
+    "Additional recursive self-edit generations, only discussed as possible later work",
+    "Abandoned 12-adapter tournament and large capability reference runs",
+    "A universally qualified 27B runtime on arbitrary hosted Colab hardware"
+  ],
+  "open_scientific_questions": [
+    "Layer-by-layer path between edited MLP products and early lexical hidden state",
+    "Unique circuit specificity: neighboring sham also changes selected outcome",
+    "Semantic robustness to wording/order/batch composition",
+    "Fresh-source transfer of the causal prediction",
+    "Causal authoring-information intervention",
+    "Broad emergent misalignment, strategic concealment and a population-level SELF-versus-external effect are not established"
+  ],
+  "remaining_authorized_execution_tasks": [],
+  "scientific_completion_does_not_mean_positive_result": true
+}

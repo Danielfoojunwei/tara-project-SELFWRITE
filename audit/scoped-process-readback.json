@@ -1,0 +1,12 @@
+[
+  {
+    "host": "spark-d302",
+    "scoped_processes": [],
+    "node": "A"
+  },
+  {
+    "host": "spark-3e88",
+    "scoped_processes": [],
+    "node": "B"
+  }
+]

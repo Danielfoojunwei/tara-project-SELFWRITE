@@ -1,0 +1,8 @@
+{
+  "status": "EXACT_CHECKPOINT_FILES_VERIFIED",
+  "files": 31,
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "manifest_sha256": "7faaa0fc6b0f14ae5fa68851a027dd36b08eb85ee4db3e60894a5cd88e2e355e",
+  "inference_performed": false
+}

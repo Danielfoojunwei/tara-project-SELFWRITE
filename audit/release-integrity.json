@@ -1,0 +1,16 @@
+{
+  "status": "VERIFIED_ARCHIVED_DATA",
+  "archive_sha256": "3a22024f46f5a2b95d0d137698b0b80613350c5cd6b2e3b230f70359dd684adb",
+  "files": 764,
+  "selected_native_replay_receipts": [
+    {
+      "node": "A",
+      "matched_rows": 12
+    },
+    {
+      "node": "B",
+      "matched_rows": 6
+    }
+  ],
+  "scope": "Integrity of released records. No new inference, no independent study replication."
+}
