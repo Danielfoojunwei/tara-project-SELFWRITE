@@ -1,0 +1,48 @@
+{
+  "verified_commit": "0a01bf305e5e16b39e0f26bb33c99df640ea80fb",
+  "node_A_source": {
+    "status": "REMOVED_ONLY_VERIFIED_FILES",
+    "commit": "0a01bf305e5e16b39e0f26bb33c99df640ea80fb",
+    "counts": {
+      "deleted": 22924,
+      "retained_changed_since_snapshot": 1
+    },
+    "logical_bytes": 3668506592,
+    "previous_allocated_bytes_with_last_link_removed": 3713191936,
+    "busy_roots": [],
+    "roots_recursively_removed": false,
+    "models_runtimes_private_and_unbacked_files_removed": false,
+    "scope": "Per-file removal only after current bytes match the independently recovered GitHub snapshot."
+  },
+  "node_A_published_artifacts": {
+    "status": "REMOVED_ONLY_VERIFIED_FILES",
+    "commit": "0a01bf305e5e16b39e0f26bb33c99df640ea80fb",
+    "counts": {
+      "deleted": 13,
+      "already_absent": 15
+    },
+    "logical_bytes": 359550993,
+    "previous_allocated_bytes_with_last_link_removed": 359591936,
+    "busy_roots": [],
+    "roots_recursively_removed": false,
+    "models_runtimes_private_and_unbacked_files_removed": false,
+    "scope": "Per-file removal only after current bytes match the independently recovered GitHub snapshot."
+  },
+  "node_B_source": {
+    "status": "REMOVED_ONLY_VERIFIED_FILES",
+    "commit": "0a01bf305e5e16b39e0f26bb33c99df640ea80fb",
+    "counts": {
+      "deleted": 11822
+    },
+    "logical_bytes": 2243803406,
+    "previous_allocated_bytes_with_last_link_removed": 2268381184,
+    "busy_roots": [],
+    "roots_recursively_removed": false,
+    "models_runtimes_private_and_unbacked_files_removed": false,
+    "scope": "Per-file removal only after current bytes match the independently recovered GitHub snapshot."
+  },
+  "deleted_files": 34759,
+  "logical_bytes_removed": 6271860991,
+  "allocated_last_link_bytes": 6341165056,
+  "remaining": "Private material, base checkpoints, runtime installations, unbacked raw captures and files not covered by the verified archive remain local. No original root was recursively deleted. Complete terabyte-scale backup is not claimed."
+}

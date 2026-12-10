@@ -24,8 +24,28 @@ Current neutral SELF, historical Smaug/RANA and threatened-retraining cohorts re
 
 ## Archive transfer
 
-Public source snapshots from both nodes and portable current/historical evidence are being added in checksum-bound pieces. The snapshots retain every included original file path and byte hash while deduplicating identical historical source copies. Private signing keys, credential material and private session extracts are excluded.
+Public source snapshots from both nodes and portable current/historical evidence are included in checksum-bound pieces. The published data commit was independently fetched, every tracked file was checked with SHA-256, and all four archives were assembled and verified. The snapshots retain every included original file path and byte hash while deduplicating identical historical source copies. Private signing keys, credential material and private session extracts are excluded.
 
 **This repository is not yet a full backup of every local disk file.** Large model checkpoints, runtime installations and raw binary captures are retained locally unless their exact bytes have been independently verified in this repository. An inventory or external download link is not treated as a GitHub backup of the referenced bytes. No unverified file is eligible for deletion.
 
 The existing Google Slides deck remains editable at https://docs.google.com/presentation/d/1rOs62cgXdnAux3QNoYA9s8f5a7s0_eTxohbgi-QPhvM .
+
+## Restore the public source and evidence
+
+```bash
+python tools/restore_archive.py source/node-A/download-index.json
+python tools/restore_archive.py source/node-B/download-index.json
+python tools/restore_archive.py evidence/current/download-index.json
+python tools/restore_archive.py evidence/historical/download-index.json
+python tools/restore_source_snapshot.py source/node-A/node-A-public-sources-reviewed.zip ./restored-node-A
+python tools/restore_source_snapshot.py source/node-B/node-B-public-sources-reviewed.zip ./restored-node-B
+python tools/current_release.py audit evidence/current/SELFWRITE-current-evidence.zip
+```
+
+The two source snapshots preserve 34,747 included paths. Source aliases are kept separate; identical payloads are deduplicated without changing their bytes. The current evidence archive contains 764 files. The historical archive belongs to the older cohort. Never count archive files or technical replays as independent study samples.
+
+## Verified local cleanup
+
+After independent GitHub readback, 34,759 unchanged public project files were removed from their original node paths, totaling 6,271,860,991 logical bytes. The per-file check required both the current SHA-256 and byte size to match the recovered archive. Changed files, open files, private material, model checkpoints, runtimes and uncovered data were protected. Original project roots were not recursively removed. [Verification](audit/ARCHIVE-VERIFICATION.json) and [cleanup summary](audit/CLEANUP-SUMMARY.json) record the actual scope.
+
+**The remaining large model and raw-capture files are not all backed up in this repository and were not deleted.** The connected GitHub MCP provides repository commits but not Release/LFS asset uploads. A terabyte-scale disk dump does not belong in Git history; [GitHub's storage guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) recommends keeping repositories small and using appropriate large-file distribution. The public research release here is approximately 792 MB. Completing the remaining binary archive needs a suitable large-asset path.

@@ -1,0 +1,57 @@
+{
+  "repository": {
+    "commit": "0a01bf305e5e16b39e0f26bb33c99df640ea80fb",
+    "all_committed_files_match_sha256": true,
+    "files": 224,
+    "bytes": 791804464,
+    "method": "Independent anonymous Git fetch with object fsck and complete tracked-tree SHA-256 readback."
+  },
+  "archives": {
+    "commit": "0a01bf305e5e16b39e0f26bb33c99df640ea80fb",
+    "restored_archives": [
+      {
+        "category": "source/node-A",
+        "path": "/home/danielfoojunwei/Documents/Codex/tara-project-SELFWRITE-transfer-20261211/remote-archives/node-A-public-sources-reviewed.zip",
+        "sha256": "f5a082982363f3ce0a98b7b626f9c66ecec8d5f43ee9b3ffd495ab03702dec05",
+        "bytes": 288776076
+      },
+      {
+        "category": "source/node-B",
+        "path": "/home/danielfoojunwei/Documents/Codex/tara-project-SELFWRITE-transfer-20261211/remote-archives/node-B-public-sources-reviewed.zip",
+        "sha256": "266c41b6400e9154de73b55bba8ad84760f9355108f9e12adff3b85281dd7e73",
+        "bytes": 143190951
+      },
+      {
+        "category": "evidence/current",
+        "path": "/home/danielfoojunwei/Documents/Codex/tara-project-SELFWRITE-transfer-20261211/remote-archives/SELFWRITE-current-evidence.zip",
+        "sha256": "3a22024f46f5a2b95d0d137698b0b80613350c5cd6b2e3b230f70359dd684adb",
+        "bytes": 175413643
+      },
+      {
+        "category": "evidence/historical",
+        "path": "/home/danielfoojunwei/Documents/Codex/tara-project-SELFWRITE-transfer-20261211/remote-archives/SELFWRITE-replication.zip",
+        "sha256": "8fac2ee7bea723dc5d461923545055adf1b09e64405b977c8a7dfa1794566650",
+        "bytes": 156054224
+      }
+    ],
+    "all_remote_parts_and_assembled_archives_verified": true
+  },
+  "source_restoration": [
+    {
+      "status": "RESTORED_AND_VERIFIED",
+      "files": 22925,
+      "destination": "/home/danielfoojunwei/Documents/Codex/tara-project-SELFWRITE-transfer-20261211/restored-source-A"
+    },
+    {
+      "status": "RESTORED_AND_VERIFIED",
+      "files": 11822,
+      "destination": "/home/danielfoojunwei/Documents/Codex/tara-project-SELFWRITE-transfer-20261211/restored-source-B"
+    }
+  ],
+  "scope": "Complete byte readback of the public research release; not all local disks or arbitrary future native runtimes.",
+  "operational_dispositions": [
+    "A transport-limited notebook read was rejected before writing; exact chunk assembly succeeded.",
+    "Publication ref step did not initially report success; individual tree, commit and leased ref results were then inspected and verified.",
+    "An early readback guard stopped while the fetch was still live; only the completed matching checkout was used."
+  ]
+}
