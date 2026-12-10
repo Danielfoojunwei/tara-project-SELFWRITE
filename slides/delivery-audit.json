@@ -1,5 +1,5 @@
 {
-  "revision": "3XCXx1gfVlY9Ng",
+  "revision": "dPm-GfozQLSr0Q",
   "slide_count": 12,
   "opening_slides_rebuilt": 5,
   "order_preserved": true,
@@ -15,8 +15,10 @@
   "repairs": [
     "Risk definition no longer overlaps respondent footnote",
     "Backward-chain first label fits on one line",
-    "Historical setup and result fit in separate columns"
+    "Historical setup and result fit in separate columns",
+    "Overview explicitly separates base-model 0/8 from medical8/8format failures"
   ],
   "review": "All12rendered slides; individual opening slides inspected. No measurement or experiment changed.",
-  "pdf_sha256": "2d5d42ccbe3b6f640ec26cf4d4c21d91ff2dd1c6b79961b9d3e811fb59bcd4c5"
+  "pdf_sha256": "7e637b0affafc5dc3df3c205e018cfad85aff972e4ccf39c9531b72cef46dd5a",
+  "pptx_sha256": "88679c058c39f0d3a513a5011b86143d095a55c978a64e10481794f447ce31c9"
 }

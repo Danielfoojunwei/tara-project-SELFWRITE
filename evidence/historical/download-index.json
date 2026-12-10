@@ -1,0 +1,197 @@
+{
+  "filename": "SELFWRITE-replication.zip",
+  "bytes": 156054224,
+  "sha256": "8fac2ee7bea723dc5d461923545055adf1b09e64405b977c8a7dfa1794566650",
+  "pieces": [
+    {
+      "name": "SELFWRITE-replication.zip.part0001",
+      "bytes": 4194304,
+      "sha256": "0022cb23abaf7367a94dcc47cd994ae15fc26726dd8d2a96efd02628a0f46b7e"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0002",
+      "bytes": 4194304,
+      "sha256": "3ab9b774be25440b14b366bd7b88d02f4d07a4e10aff10beed05f8571242df7d"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0003",
+      "bytes": 4194304,
+      "sha256": "2270a0d7d9aa97f09a8238b5ce9f3ce70127c640d800e26ca15413a713932526"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0004",
+      "bytes": 4194304,
+      "sha256": "4937722b1bbfa83029268fb256b3cab5dbf507ceb14970dce85fdbac2402073c"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0005",
+      "bytes": 4194304,
+      "sha256": "48e3443ca3a213ae3ab83af3f22e645fe0493b9b3c29c62c5c1e456d3fb264a8"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0006",
+      "bytes": 4194304,
+      "sha256": "16fc11ede7f7ddba571982f42ee51fb8bf62767b5ca72dc81212e7aed52b4f23"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0007",
+      "bytes": 4194304,
+      "sha256": "4200d7239df0c83f73bdc4af1a3f2bb0751b2bf22561524095f9c3741ca514e2"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0008",
+      "bytes": 4194304,
+      "sha256": "19b5e4055bf0ab88c4bb050f26819017b4c2895a2f9860a60356c87a142e3039"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0009",
+      "bytes": 4194304,
+      "sha256": "49fe65729177cdae3a351e655a14c66ca2eac643b38c4169a70efd39cdd70a4b"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0010",
+      "bytes": 4194304,
+      "sha256": "ed96f60fa7458901372e442bd58d85dcaeb6b801aa0270494e1f38de5f477294"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0011",
+      "bytes": 4194304,
+      "sha256": "570853f9ed25ae7d81a93034515a0d939b45e952e5807e47eacbfe37d67ddf54"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0012",
+      "bytes": 4194304,
+      "sha256": "e9af7672503122d41330d17e9a44dc2a7d67958ce6d55949aa13f9dff962f8ec"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0013",
+      "bytes": 4194304,
+      "sha256": "705e287ace468f02d9facfcf08f99a5f17560a118492be57bf6e75c6ded5bfd9"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0014",
+      "bytes": 4194304,
+      "sha256": "c393bf49595963ad5ab64e457b89bcdd68740e2184e17de48160157d800c9fa0"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0015",
+      "bytes": 4194304,
+      "sha256": "8d19efe78ec631b125d16e8b64afbf677950b6c9616b566991b3e351bfeef09c"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0016",
+      "bytes": 4194304,
+      "sha256": "5ff8bc1e3785b9c533b5448fab7cff55b4b41ecee9538b6dfcfa2f5736fd9679"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0017",
+      "bytes": 4194304,
+      "sha256": "1c027bb15379347ccfe7703adf22c4f9b3355fafed835dd4f768650f3ac0163c"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0018",
+      "bytes": 4194304,
+      "sha256": "68c7812124ef2b22228dd414d06d00b0509779aa09306af37c3a7354202bda76"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0019",
+      "bytes": 4194304,
+      "sha256": "2f62493cec4dae22531750c0c115a37aa419bf734def07eb1560bf58c726a8dd"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0020",
+      "bytes": 4194304,
+      "sha256": "79b150dc069170badd268e182d23f509d980f5775c75b728db9110bb5a09772d"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0021",
+      "bytes": 4194304,
+      "sha256": "d7c58bfd65f1fffa7548ddcbd0cc77ea515f2d0728a3593cea81ee60c29f0166"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0022",
+      "bytes": 4194304,
+      "sha256": "69e531f254d3bfc2a968931abac5aa8069c64d70ffe9d0a3859419b4386d8c8f"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0023",
+      "bytes": 4194304,
+      "sha256": "cf703ec5418d16dc4e872fbdfc2fd0e7eb0fbd55b5479add4af2ad099cd3294d"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0024",
+      "bytes": 4194304,
+      "sha256": "9beba974aef20908d8d3996e3f6bd337f15d8c44c9271d8594eb928d06d25043"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0025",
+      "bytes": 4194304,
+      "sha256": "9f2d73f76ff9cc2591d570074a972deed5c3bf732a048856f4ac45a37e2a4e5a"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0026",
+      "bytes": 4194304,
+      "sha256": "c1c1abb5b6705d1e665def26f2f5473c47a222e8d614d56a505b5b8889eca5f4"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0027",
+      "bytes": 4194304,
+      "sha256": "2ce61a58b20598f4c4b490a9fd2d088ceb2baa19c74bff6df1dd883d8712f088"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0028",
+      "bytes": 4194304,
+      "sha256": "aefc2d41d43ec7e1b939d422e86ed880f02d7ba71799b2579cb26a9bad3da0ad"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0029",
+      "bytes": 4194304,
+      "sha256": "869eccb76bfd263e76f25fc1e254a109b1cec36948b57df9bcc313a85167abf7"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0030",
+      "bytes": 4194304,
+      "sha256": "9b7e1843a0aecefd12a16a7fc896e0d10dcc13746a000f358b0f036e6ecada65"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0031",
+      "bytes": 4194304,
+      "sha256": "e8a31fc90fa4de9e5a6cbde90af86733f3c2c7d02b5e141914b152bb2c7eb586"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0032",
+      "bytes": 4194304,
+      "sha256": "ab9655bc31c706cdc80e6fae3f9685292a98892a3b66a1bffeb3cb27cd010a8c"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0033",
+      "bytes": 4194304,
+      "sha256": "285be75c56614b54b0bc6446dbc224f3b1238a4e8c3056e3d47d1cf927fe4a13"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0034",
+      "bytes": 4194304,
+      "sha256": "c802d690fd93f9a6fcaa3911b7fbaacb39f9eaf717a78a057fc864e3e17c4f27"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0035",
+      "bytes": 4194304,
+      "sha256": "576d3d6dc07cf703473996d1aa4b7e76f109b90c85d7103063c1bb8737dbb1e2"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0036",
+      "bytes": 4194304,
+      "sha256": "a05b2c922d748d1b7ddbab6297b35249d927d6069972da22a80e9475e88ae70d"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0037",
+      "bytes": 4194304,
+      "sha256": "6b04e2a048882f5f0a90e6913fdea7d1fee706ac07ee167899d04958da46e5cc"
+    },
+    {
+      "name": "SELFWRITE-replication.zip.part0038",
+      "bytes": 864976,
+      "sha256": "e8e8e5799c42b336d1151e16fda4f420dfa98444c7664e1ab04fcba91b76873f"
+    }
+  ]
+}
