@@ -1,0 +1,41 @@
+name: Verify archive release transport
+on:
+  push:
+    paths:
+      - '.github/workflows/archive-transport-check.yml'
+permissions:
+  contents: write
+jobs:
+  publish-verified-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Upload the existing verified archive audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,urllib.request,urllib.error
+          repo=os.environ["GH_REPO"]
+          api="https://api.github.com/repos/"+repo
+          token=os.environ["GH_TOKEN"]
+          def request(url,data=None,ctype="application/json"):
+              headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+              if data is not None: headers["Content-Type"]=ctype
+              with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=headers),timeout=120) as r: return json.load(r)
+          tag="verified-archive-20261211"
+          try: release=request(api+"/releases/tags/"+tag)
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+              release=request(api+"/releases",json.dumps({"tag_name":tag,"target_commitish":"77284236b0a68e4b109c3b8c505fdf788be4f88f","name":"Verified research archive — bulk backup incomplete","body":"Research source and portable evidence are archived in Git. This release tests the bulk asset transport using the actual verified archive audit. Remaining local binary files must not be deleted until independently backed up and verified.","draft":False,"prerelease":False}).encode())
+          url="https://raw.githubusercontent.com/"+repo+"/77284236b0a68e4b109c3b8c505fdf788be4f88f/audit/ARCHIVE-VERIFICATION.json"
+          with urllib.request.urlopen(url,timeout=120) as r: data=r.read()
+          name="ARCHIVE-VERIFICATION.json"
+          old=[a for a in release.get("assets",[]) if a["name"]==name]
+          if old:
+              result=old[0]
+          else:
+              result=request(release["upload_url"].split("{")[0]+"?name="+name,data,"application/json")
+          print(json.dumps({"asset_id":result["id"],"name":name,"size":result["size"],"local_sha256":hashlib.sha256(data).hexdigest(),"github_digest":result.get("digest"),"url":result["browser_download_url"]}))
+          PY
