@@ -1,0 +1,48 @@
+{
+  "updated_at_utc": "2026-12-11T03:46:13Z",
+  "task": "Finish offsite backup, then delete project-exclusive local files on both nodes",
+  "repository": "https://github.com/Danielfoojunwei/tara-project-SELFWRITE",
+  "verified_research_archive_commit": "77284236b0a68e4b109c3b8c505fdf788be4f88f",
+  "previously_deleted_files": 34759,
+  "previously_deleted_logical_bytes": 6271860991,
+  "new_source_deletions": 0,
+  "bulk_backup_complete": false,
+  "offsite_bulk_verified": false,
+  "release_transport_probe": {
+    "commit": "906dd80a74c59d489d12526e22f260897ab31d6f",
+    "workflow_run": 48707774224,
+    "result": "NOT_STARTED_ACCOUNT_BILLING_LOCK",
+    "github_message": "The job was not started because your account is locked due to a billing issue."
+  },
+  "local_encrypted_staging": {
+    "status": "RUNNING",
+    "software": "restic 0.20.0",
+    "source_roots_node_A": {
+      "node-a-task": "/home/danielfoojunwei/Documents/Codex/2026-11-28/execute-the-zip-file-some-of",
+      "node-a-study": "/home/danielfoojunwei/Documents/Codex/selfwrite_em_v1"
+    },
+    "source_roots_node_B": {
+      "node-b-early": "/home/charlie/tara_20261128",
+      "node-b-historical": "/home/charlie/tara_20261203",
+      "node-b-current": "/home/charlie/selfwrite_nodeB",
+      "node-b-s0": "/home/charlie/hera_runs/SELFWRITE_S0"
+    },
+    "node_A_regular_files": 33125,
+    "node_A_logical_bytes": 440291419917,
+    "node_B_regular_files": 136707,
+    "node_B_logical_bytes": 984051397112,
+    "minimum_destination_free_bytes": 107374182400,
+    "source_deletion_enabled": false
+  },
+  "privacy": "No private keys, recovery password or private session content published. Private bulk destination remains unresolved.",
+  "unrelated_projects": "No unrelated files modified; active HERA work preserved.",
+  "pending": [
+    "Resolve bulk upload destination and private recovery-key storage",
+    "Finish both local snapshots",
+    "Run full encrypted-repository integrity check and restoration checks",
+    "Upload off-node and independently verify all backup bytes",
+    "Recheck shared references and active paths",
+    "Delete only exact covered unchanged project-exclusive files",
+    "Verify cleanup on both nodes and publish final receipts"
+  ]
+}
