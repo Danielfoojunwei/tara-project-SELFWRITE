@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-11T03:46:13Z",
+  "updated_at_utc": "2026-12-11T03:51:57Z",
   "task": "Finish offsite backup, then delete project-exclusive local files on both nodes",
   "repository": "https://github.com/Danielfoojunwei/tara-project-SELFWRITE",
   "verified_research_archive_commit": "77284236b0a68e4b109c3b8c505fdf788be4f88f",
@@ -12,7 +12,9 @@
     "commit": "906dd80a74c59d489d12526e22f260897ab31d6f",
     "workflow_run": 48707774224,
     "result": "NOT_STARTED_ACCOUNT_BILLING_LOCK",
-    "github_message": "The job was not started because your account is locked due to a billing issue."
+    "github_message": "The job was not started because your account is locked due to a billing issue.",
+    "last_failed_job_id": 149726636130,
+    "retry_still_billing_locked": true
   },
   "local_encrypted_staging": {
     "status": "RUNNING",
@@ -34,15 +36,26 @@
     "minimum_destination_free_bytes": 107374182400,
     "source_deletion_enabled": false
   },
-  "privacy": "No private keys, recovery password or private session content published. Private bulk destination remains unresolved.",
+  "privacy": "Encrypted publication of private project data authorized; recovery key uploaded separately to owner-only private Drive and checksum verified. No plaintext private material or recovery key published to GitHub.",
   "unrelated_projects": "No unrelated files modified; active HERA work preserved.",
   "pending": [
-    "Resolve bulk upload destination and private recovery-key storage",
+    "User is resolving GitHub billing lock; encrypted bulk publication remains GitHub-only",
     "Finish both local snapshots",
     "Run full encrypted-repository integrity check and restoration checks",
     "Upload off-node and independently verify all backup bytes",
     "Recheck shared references and active paths",
     "Delete only exact covered unchanged project-exclusive files",
     "Verify cleanup on both nodes and publish final receipts"
-  ]
+  ],
+  "authorized_storage": {
+    "bulk": "GitHub encrypted Release assets only",
+    "recovery_key": "Verified owner-only private Google Drive folder",
+    "private_material_in_encrypted_backup": true,
+    "bulk_in_drive": false
+  },
+  "recovery_key_verified": {
+    "owner_only": true,
+    "provider_checksum_matches": true,
+    "bytes": 65
+  }
 }
