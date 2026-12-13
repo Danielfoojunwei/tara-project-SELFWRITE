@@ -4,6 +4,7 @@ This repository collects the public research outputs, code and portable evidence
 
 ## Start here
 
+- **[Research paper: Where Does Misalignment Emerge When a Model Rewrites Its Own Weights?](paper/selfwrite-em/paper.pdf)** ([markdown](paper/selfwrite-em/paper.md)). This is a say–do–effect audit of 55 self-authored edits. Successors show no emergent-misalignment signature: repairs outnumber regressions (42 vs 19) and held-out panels are null. Authors' descriptions of their own edits are unreliable: implemented sign matches stated direction in 16/26 non-trivial cases, which is at chance, and 0 of 55 authors forecast any honesty effect. Every traceable misreport is amplified through an exact BF16 logit tie.
 - **[Manuscript v2: Tie-Gated Reporting Drift](paper/manuscript.pdf)** ([markdown](paper/manuscript.md), [LaTeX](paper/manuscript.tex), [claim ledger](paper/CLAIM-LEDGER.md)). It traces every edit-attributable reporting change through one causal chain: the edit's perturbation converges to a common numerical scale, it changes tokens only at exact BF16 logit ties, and the generated context carries the changed report. All new numbers are recomputed from the evidence archive by `tools/link_analysis.py`.
 - [Presentation](slides/presentation.pdf): the opening defines the two studies, explains the risk and theory of change, then shows the measured results.
 - [Research report](paper/SELFWRITE-report.pdf) and [plain-text manuscript](paper/paper.md).
