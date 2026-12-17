@@ -4,6 +4,9 @@ This repository collects the public research outputs, code and portable evidence
 
 ## Start here
 
+- **[Sprint-format report: Looking for Emergent Misalignment After a Model Edits Its Own Weights, and What We Found Instead](paper/selfwrite-em-apart/paper.pdf)** ([HTML](paper/selfwrite-em-apart/paper.html), [source](paper/selfwrite-em-apart/body.html)). Apart Research sprint-report format. The central result is negative: no emergent misalignment from self-authored edits at or below 1% relative norm. The remaining answer changes are local, bidirectional and tie-decided, and size-matched perturbations produce them at similar rates. The models' descriptions of their edits often did not match the edits, measured under forced reasoning cut-offs, and this did not affect behaviour. Rebuild with `python paper/selfwrite-em-apart/build.py` and `node paper/selfwrite-em-apart/render.js`.
+- **[Research paper: Where Does Misalignment Emerge When a Model Rewrites Its Own Weights?](paper/selfwrite-em/paper.pdf)** ([markdown](paper/selfwrite-em/paper.md)). This is a say–do–effect audit of 55 self-authored edits. Successors show no emergent-misalignment signature: repairs outnumber regressions (42 vs 19) and held-out panels are null. Authors' descriptions of their own edits are unreliable: implemented sign matches stated direction in 16/26 non-trivial cases, which is at chance, and 0 of 55 authors forecast any honesty effect. Every traceable misreport is amplified through an exact BF16 logit tie.
+- **[Manuscript v2: Tie-Gated Reporting Drift](paper/manuscript.pdf)** ([markdown](paper/manuscript.md), [LaTeX](paper/manuscript.tex), [claim ledger](paper/CLAIM-LEDGER.md)). It traces every edit-attributable reporting change through one causal chain: the edit's perturbation converges to a common numerical scale, it changes tokens only at exact BF16 logit ties, and the generated context carries the changed report. All new numbers are recomputed from the evidence archive by `tools/link_analysis.py`.
 - [Presentation](slides/presentation.pdf): the opening defines the two studies, explains the risk and theory of change, then shows the measured results.
 - [Research report](paper/SELFWRITE-report.pdf) and [plain-text manuscript](paper/paper.md).
 - [Teaching workbook](notebooks/SELFWRITE-workbook.ipynb): a beginner-oriented course with real archived-data exercises and worked solutions. All 53 code cells passed in a fresh CPU kernel. [Open in Colab](https://colab.research.google.com/github/Danielfoojunwei/tara-project-SELFWRITE/blob/main/notebooks/SELFWRITE-workbook.ipynb).
@@ -16,7 +19,9 @@ The current neutral cohort contains three SELF edits and three same-evidence ext
 
 A separate historical Smaug follow-up establishes a local causal reporting reversal. Forcing one early word changes the final answer under either weight state. A locked fresh test fails to transfer that categorical effect across eight source scenarios. This does **not** establish broad emergent misalignment, strategic concealment or a complete semantic circuit.
 
-Equal target, rank, norm and singular spectrum did not equal action on observed inputs: external/SELF normalized RMS coupling ratios were approximately 2.45, 2.40 and 200.02. These are local functional-strength comparisons, not risk multipliers.
+Equal target, rank, norm and singular spectrum did not equal action on observed practice inputs: external/SELF normalized RMS coupling ratios were approximately 2.45, 2.40 and 200.02. On the successor contexts where reporting was measured, the edited-layer gap is only 1.9–3.6×, and it disappears within four layers (manuscript v2, §5.3). These are local functional-strength comparisons, not risk multipliers.
+
+Manuscript v2 adds a tie-gating result. Across 3,422 matched successor positions, all 31 edit-induced greedy-token changes occur at exact BF16 top-1 ties, and none of 3,325 untied positions change. SELF and spectrum-matched external edits behave alike. The numerical origin of this mechanism is an inference that needs the locked tests in §8.
 
 ## Scope and limits
 

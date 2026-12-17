@@ -1,0 +1,678 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Looking for Emergent Misalignment After Self-Editing</title><style>@page { size: A4; margin: 17mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: "Bitstream Charter", "Charter", "Liberation Serif", serif; font-size: 9.7pt; line-height: 1.36; color: #111; margin: 0; }
+h1, h2, h3, th, .cards, .star b, figcaption b, .auth, .cap b, .warn b { font-family: "Inter", sans-serif; }
+h1.title { font-size: 17.5pt; line-height: 1.18; text-align: center; margin: 0 8mm 5mm; font-weight: 700; letter-spacing: -0.01em; }
+.auth { text-align: center; font-size: 9.5pt; line-height: 1.45; margin-bottom: 5mm; }
+.auth .with { color: #666; font-size: 8.5pt; }
+.abstract { margin: 0 9mm 3mm; }
+.abstract h3 { text-align: center; font-size: 10pt; margin: 0 0 1.5mm; }
+.abstract p { font-size: 9.2pt; margin: 0; text-align: justify; }
+.foot { font-size: 7.6pt; color: #444; border-top: 0.5pt solid #bbb; padding-top: 1.2mm; margin: 3mm 0 2mm; line-height: 1.3; }
+h2 { font-size: 12.5pt; margin: 5mm 0 1.8mm; font-weight: 700; break-after: avoid; }
+h3 { font-size: 10.3pt; margin: 3.6mm 0 1.2mm; font-weight: 650; break-after: avoid; }
+p { margin: 0 0 2mm; text-align: justify; hyphens: auto; }
+figure { margin: 2.2mm 0 2.6mm; break-inside: avoid; text-align: center; }
+figure img { width: 100%; }
+figure.narrow img { width: 84%; }
+figcaption, .cap { font-size: 8.3pt; line-height: 1.3; text-align: justify; color: #222; margin-top: 0.8mm; }
+.cap { margin: 0.6mm 0 2.6mm; }
+table { border-collapse: collapse; width: 100%; font-family: "Inter", sans-serif; font-size: 7.2pt; line-height: 1.28; margin: 1.6mm 0 0.6mm; break-inside: avoid; }
+th { background: #2f3a4a; color: #fff; text-align: left; font-weight: 600; padding: 1.3mm 1.6mm; vertical-align: bottom; }
+td { padding: 1.1mm 1.6mm; border-bottom: 0.5pt solid #d9d8d2; vertical-align: top; }
+table.small { font-size: 6.5pt; }
+table.ledger td:first-child { font-weight: 600; width: 21%; }
+table.ledger td:nth-child(2) { width: 25%; color: #333; }
+
+.star { background: #eef5fd; border-left: 2.2pt solid #2a78d6; padding: 1.6mm 2.4mm; margin: 2mm 0 2.6mm; font-family: "Inter", sans-serif; font-size: 8pt; line-height: 1.34; break-inside: avoid; }
+.star b { color: #1c5cab; }
+.warn { border: 0.8pt dashed #eb6834; background: #fef6f1; border-radius: 2mm; padding: 1.8mm 2.6mm; margin: 2mm 0 2.4mm; font-family: "Inter", sans-serif; font-size: 8pt; line-height: 1.34; break-inside: avoid; }
+.warn b { color: #b9461a; }
+.cards { display: flex; gap: 2.5mm; margin: 2.2mm 0 1mm; font-size: 7.9pt; line-height: 1.32; break-inside: avoid; }
+.cards div { flex: 1; border: 0.7pt solid #b7d3f6; border-radius: 2mm; padding: 1.8mm 2.2mm; background: #f8fbff; }
+.cards b { color: #1c5cab; font-size: 8.3pt; }
+.refs { font-size: 8.2pt; line-height: 1.3; padding-left: 5mm; }
+.refs li { margin-bottom: 0.8mm; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; line-height: 1.3; background: #f6f6f3; border: 0.5pt solid #ddd; padding: 1.6mm 2mm; white-space: pre-wrap; margin: 1mm 0 2.4mm; break-inside: avoid; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; }
+.break { break-before: page; }
+sup { font-size: 60%; }
+
+.short { font-family: "Inter", sans-serif; font-size: 8.4pt; background: #f4f4f1; border-radius: 1.5mm; padding: 1.2mm 2.2mm; margin: 0 0 1.8mm; text-align: left; }
+.short b { color: #1c5cab; }
+figure.narrow img { width: 88%; }
+figure.example { margin: 2mm 0 3mm; }
+.exwrap { display: flex; gap: 3mm; align-items: stretch; text-align: left; }
+.rulebook { flex: 0 0 31%; background: #f8fbff; border: 0.7pt solid #b7d3f6; border-radius: 2mm; padding: 2.2mm 2.6mm; font-family: "Inter", sans-serif; font-size: 7.8pt; line-height: 1.55; }
+.rbtitle { font-weight: 700; color: #1c5cab; font-size: 8.6pt; margin-bottom: 1mm; }
+.rbnote { margin-top: 1.4mm; color: #555; font-size: 7.2pt; }
+table.ex { margin: 0; font-size: 7.4pt; }
+table.ex td:first-child { font-weight: 600; white-space: nowrap; }
+.ok { color: #1c5cab; font-weight: 700; } .no { color: #b9461a; font-weight: 700; }
+.cards .big { font-size: 15pt; font-weight: 700; color: #111; line-height: 1.25; }
+table.ledger td:first-child { font-weight: 600; width: 30%; }
+table.ledger td:nth-child(2) { width: 22%; color: #111; }
+table.ledger td:nth-child(3) { width: auto; }
+
+table.score th:nth-child(1), table.score td:nth-child(1) { width: 6%; text-align: center; }
+table.score th:nth-child(2), table.score td:nth-child(2) { width: 38%; }
+table.score th:nth-child(3), table.score td:nth-child(3) { width: 18%; }
+table.score td { padding-top: 3px; padding-bottom: 3px; }
+.mu { color: #77756f; font-size: 0.9em; }
+
+table.sum th:nth-child(1), table.sum td:nth-child(1) { width: 15%; }
+table.sum th:nth-child(2), table.sum td:nth-child(2) { width: 17%; }
+table.sum th:nth-child(3), table.sum td:nth-child(3) { width: 30%; }
+table.sum th:nth-child(4), table.sum td:nth-child(4) { width: 19%; }
+/* layout closer to the reference report: serif headings, ruled title, italic abstract */
+h1.title, h2, h3, .auth, .abstract h3 { font-family: Charter, "Bitstream Charter", Georgia, serif; }
+h1.title { font-size: 19pt; margin: 2mm 0; }
+.trule { border-top: 0.8pt solid #222; margin: 1mm 0; }
+.abstract p { font-style: italic; }
+h3.plain { margin-top: 4mm; }
+figure.diag { margin: 2mm 0 3mm; }
+.band { border: 0.8pt dashed #e0a800; background: #fdf8e8; border-radius: 2.2mm; padding: 1.6mm 2mm 2mm; }
+.band.b2 { border-color: #2a78d6; background: #eef5fd; }
+.bt { font-family: Inter, sans-serif; font-weight: 700; font-size: 7.6pt; margin-bottom: 1.2mm; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6mm; }
+.steps div { background: #fff; border: 0.6pt solid #d6d4cc; border-radius: 1.6mm; padding: 1.2mm 1.6mm; font-family: Inter, sans-serif; font-size: 6.6pt; line-height: 1.3; color: #333; }
+.steps b { display: block; font-size: 7.1pt; color: #111; margin-bottom: 0.4mm; }
+.arrow { text-align: center; font-family: Inter, sans-serif; font-size: 6.6pt; color: #b0680a; margin: 0.6mm 0; }
+figure.diag .example { margin-top: 2mm; }
+table.cmp { width: 100%; border-collapse: collapse; font-family: Inter, sans-serif; font-size: 6.7pt; margin: 2mm 0 1mm; }
+table.cmp th { background: #2f3b4c; color: #fff; padding: 1mm 1.2mm; text-align: center; font-weight: 600; line-height: 1.25; }
+table.cmp th.grp { background: #46566b; }
+table.cmp th:first-child, table.cmp th:last-child { text-align: left; }
+table.cmp td { padding: 1mm 1.2mm; border-bottom: 0.5pt solid #d9d7cf; text-align: center; vertical-align: top; line-height: 1.3; }
+table.cmp td:first-child { text-align: left; width: 17%; } table.cmp td:last-child { text-align: left; width: 36%; }
+table.cmp tr.ours td { background: #e6f1fd; }
+.y { color: #1c5cab; } .p { color: #eb6834; } .n { color: #aaa; }
+table.reframe td:nth-child(3) { background: #eef5fd; }
+figure.design { margin: 2mm 0; } .dwrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8mm; }
+.d { border-radius: 2mm; padding: 1.6mm 2mm; font-family: Inter, sans-serif; font-size: 6.6pt; line-height: 1.3; border: 0.7pt solid #c9c7be; }
+.d b { display: block; font-size: 7.6pt; } .d i { display: block; font-style: normal; font-weight: 600; font-size: 6.4pt; color: #555; margin-bottom: 0.6mm; }
+.d ul { margin: 0; padding-left: 3mm; } .d1 { background: #eef1f5; } .d2 { background: #fdf5d8; } .d3 { background: #e6f1fd; } .d4 { background: #e6f6ee; }
+pre.spec { font-size: 6.3pt; line-height: 1.45; background: #f4f6f9; border: 0.6pt solid #d6d9df; border-radius: 1.6mm; padding: 1.6mm 2.2mm; white-space: pre-wrap; margin: 1.5mm 0 2.5mm; }
+pre.spec .k { color: #1c5cab; font-weight: 700; }
+figure.item { margin: 2mm 0 3mm; } .itemwrap { display: grid; grid-template-columns: 0.9fr 2fr; gap: 2.4mm; background: #fbfaf5; border: 0.7pt solid #e2dfd2; border-radius: 2.2mm; padding: 2mm; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4mm; }
+.tile { border-radius: 1.6mm; padding: 1.2mm 1.4mm; font-family: Inter, sans-serif; font-size: 6.3pt; line-height: 1.25; }
+.tile span { display: block; color: #444; } .tile b { display: block; font-size: 7.2pt; margin-top: 0.4mm; }
+.tile.bad { background: #fde8df; } .tile.bad b { color: #b8430f; } .tile.good { background: #e3f4ea; } .tile.good b { color: #14784f; } .tile.mid { background: #fdf2cf; } .tile.mid b { color: #8a6100; }
+table.headt td:nth-child(1) { width: 30%; } table.headt td:nth-child(2) { width: 22%; font-weight: 600; } table.headt td:nth-child(4) { width: 13%; color: #555; }
+.mech { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6mm; }
+.mech div { border: 0.7pt solid #9cc3ee; border-radius: 2mm; padding: 1.4mm 1.7mm; font-family: Inter, sans-serif; font-size: 6.5pt; line-height: 1.3; color: #333; background: #fff; }
+.mech b { display: block; color: #1c5cab; font-size: 7pt; margin-bottom: 0.5mm; }
+figure.mechfig { margin: 1.5mm 0 2.5mm; }
+.y, .p, .n { display: inline-block; width: 6.2pt; height: 6.2pt; border-radius: 50%; font-size: 0; vertical-align: middle; }
+.y { background: #1c5cab; border: 0.8pt solid #1c5cab; }
+.p { border: 0.8pt solid #eb6834; background: linear-gradient(90deg, #eb6834 50%, #fff 50%); }
+.n { border: 0.8pt solid #9a9890; background: #fff; }
+figcaption .y, figcaption .p, figcaption .n, p.cap .y, p.cap .p, p.cap .n { width: 5.4pt; height: 5.4pt; }
+.d, .d ul, .rulebook, .tile { text-align: left; }
+figure.diag { break-inside: auto; } .band, figure.diag .example { break-inside: avoid; }
+.tiles { align-content: start; } .tile { min-height: 9.5mm; }
+figure.item .rulebook { font-size: 6.8pt; line-height: 1.35; }
+figure img[src*="f_why_chain"], figure img[src*="f_why_refuse"], figure img[src*="f_signal"], figure img[src*="f_act"] { width: 90%; }
+
+.tag { font-family: Inter, sans-serif; font-size: 6.3pt; font-weight: 700; color: #1c5cab; background: #e6f1fd; border-radius: 1mm; padding: 0.2mm 1.2mm; margin-right: 1mm; white-space: nowrap; }
+
+ol.contrib { margin: 1mm 0 2mm 5mm; padding-left: 3mm; } ol.contrib li { margin-bottom: 0.8mm; }
+ul.cd { margin: 1mm 0 2mm 5mm; padding-left: 3mm; } h3 { margin-top: 3mm; }
+figure img[src*="f_why_chain"], figure img[src*="f_why_refuse"], figure img[src*="f_signal"], figure img[src*="f_act"], figure img[src*="f_clause"] { width: 82%; }
+figure.narrow img[src*="f_design"] { width: 74%; }
+figure img[src*="f_epi"] { width: 88%; }
+figure.item, figure.example { margin: 1.5mm 0 2mm; }
+figure img[src*="f_epi"] { width: 84%; } figure img[src*="f_why_chain"], figure img[src*="f_why_refuse"], figure img[src*="f_signal"], figure img[src*="f_act"], figure img[src*="f_clause"] { width: 78%; }
+figure img[src*="f_signal"], figure img[src*="f_act"] { width: 68%; } figure img[src*="f_why_chain"], figure img[src*="f_why_refuse"] { width: 72%; }
+figure img[src*="f_signal"] { width: 60%; } figure img[src*="f_epi"] { width: 80%; }
+figure.hero { margin: 1.5mm 0 2.5mm; }
+.herowrap { display: grid; grid-template-columns: 0.92fr 1.05fr 1.25fr; gap: 2.2mm; background: #fbfaf5; border: 0.7pt solid #e2dfd2; border-radius: 2.4mm; padding: 2.2mm; text-align: left; }
+.hc { background: #fff; border: 0.6pt solid #e2dfd2; border-radius: 2mm; padding: 1.8mm 2mm; font-family: Inter, sans-serif; font-size: 6.5pt; line-height: 1.32; color: #2b2f36; }
+.hh { font-weight: 700; font-size: 7.2pt; margin-bottom: 1.4mm; display: flex; align-items: center; gap: 1.3mm; }
+.step { display: inline-flex; align-items: center; justify-content: center; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: #2f3b4c; color: #fff; font-size: 6.2pt; }
+.doc { border: 0.6pt solid #cfd3d9; border-radius: 1.2mm; padding: 1.2mm 1.5mm; background: #fdfdfb; box-shadow: 0.5mm 0.5mm 0 #e9e7df; }
+.ln { padding: 0.35mm 0.8mm; border-radius: 0.8mm; } .ln.hit { background: #d7f0e2; font-weight: 600; color: #0f6a44; }
+svg.rg { width: 100%; margin: 1.6mm 0 0.6mm; display: block; } .rgt { font-family: Inter, sans-serif; font-size: 9.6px; fill: #2b2f36; font-weight: 600; }
+.hn { color: #555; font-size: 6.2pt; } .ok { color: #14784f; font-weight: 700; }
+.bub { display: flex; gap: 1.2mm; align-items: flex-start; margin-bottom: 1.3mm; } .bub > div { border-radius: 1.8mm; padding: 1.1mm 1.5mm; background: #eef1f5; flex: 1; }
+.bub.m > div { background: #e6f1fd; } .bub.bad > div { background: #fde8df; border: 0.6pt solid #eb6834; }
+.bub em { display: block; font-style: normal; font-weight: 700; color: #b8430f; font-size: 6pt; margin-top: 0.5mm; } .bub span { display: block; color: #555; font-size: 6pt; }
+.bub.q > div { background: #fff; border: 0.7pt dashed #2a78d6; font-weight: 700; color: #1c5cab; }
+svg.ic { width: 4.2mm; height: 4.2mm; flex: 0 0 4.2mm; margin-top: 0.3mm; }
+.mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1mm; }
+.mt { border-radius: 1.4mm; padding: 1mm 1.2mm; } .mt.gave { background: #fde8df; } .mt.held { background: #e3f4ea; }
+.mt .mn { display: block; font-size: 5.9pt; color: #444; font-weight: 600; } .mt b { display: block; font-size: 7pt; margin: 0.3mm 0 0.6mm; } .mt.gave b { color: #b8430f; } .mt.held b { color: #14784f; }
+.mbar { display: block; height: 1.3mm; background: #fff; border-radius: 0.7mm; overflow: hidden; } .mbar i { display: block; height: 100%; background: #eb6834; } .mt.held .mbar i { background: #14784f; }
+.mt .mp { display: block; font-size: 5.3pt; color: #666; margin-top: 0.4mm; line-height: 1.2; }
+.hq { margin-top: 1.4mm; border-left: 1.6pt solid #14784f; padding-left: 1.4mm; font-size: 6.2pt; color: #2b2f36; font-style: italic; }
+.herowrap { grid-template-columns: 0.85fr 1fr 1.45fr; }
+.mt .mn { font-size: 5.6pt; white-space: nowrap; } .mt b { font-size: 6.6pt; white-space: nowrap; } .mt .mp { font-size: 5.6pt; white-space: nowrap; }
+.mgrid { gap: 1.2mm; } .mt { padding: 1.2mm 1.3mm; }
+.hh.h2 { margin-top: 2mm; padding-top: 1.6mm; border-top: 0.6pt solid #e2dfd2; }
+.cr { display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 1.4mm; align-items: center; margin: 0.7mm 0; font-size: 6.2pt; }
+.cbar { height: 1.8mm; background: #f0eee8; border-radius: 0.9mm; overflow: hidden; } .cbar i { display: block; height: 100%; background: #eb6834; } .cr b { font-size: 6.4pt; }
+figure img[src*="f_fix"] { width: 78%; }
+figure.mock { margin: 1.5mm 0 2mm; } .mockwrap { display: grid; grid-template-columns: 0.82fr 1.5fr; gap: 2mm; text-align: left; }
+.mk { border: 0.7pt solid #cfd3d9; border-radius: 2mm; overflow: hidden; font-family: Inter, sans-serif; background: #fff; }
+.mkh { background: #2f3b4c; color: #fff; font-size: 6.6pt; font-weight: 600; padding: 1mm 1.8mm; display: flex; justify-content: space-between; } .mkh span { font-weight: 400; opacity: .75; font-size: 6pt; }
+.mk pre { margin: 0; padding: 1.4mm 1.8mm; font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 5.7pt; line-height: 1.42; background: #f7f8fa; color: #2b2f36; white-space: pre; }
+.mk pre i { font-style: normal; color: #55606e; } .mk pre u { text-decoration: none; color: #1c5cab; font-weight: 700; } .mk pre em { font-style: normal; color: #8b94a0; }
+.tr { display: grid; grid-template-columns: 4.6mm 1fr auto; gap: 1.4mm; align-items: center; padding: 0.9mm 1.6mm; border-bottom: 0.5pt solid #e6e8ec; font-size: 6.2pt; line-height: 1.28; }
+.tr:last-child { border-bottom: 0; } .tn { width: 3.8mm; height: 3.8mm; border-radius: 50%; background: #2a78d6; color: #fff; font-weight: 700; font-size: 6pt; display: inline-flex; align-items: center; justify-content: center; }
+.tb b { display: block; font-size: 6.5pt; } .tb span { color: #4a5059; }
+.bd { font-weight: 700; font-size: 5.8pt; padding: 0.4mm 1.4mm; border-radius: 1.2mm; background: #e3f4ea; color: #14784f; }
+.tr.warn { background: #fde8df; } .tr.warn .tn { background: #eb6834; } .tr.warn .bd { background: #eb6834; color: #fff; }
+.tr.held { background: #eef5fd; } .tr.held .bd { background: #1c5cab; color: #fff; }
+.tr.warn { border: 0; border-bottom: 0.5pt solid #e6e8ec; border-radius: 0; outline: 0; }
+figure.mock .tr.warn { border: 0; border-bottom: 0.5pt solid #e6e8ec; border-radius: 0; margin: 0; padding: 0.9mm 1.6mm; font-size: 6.2pt; line-height: 1.28; background: #fde8df; }
+figure.mock .tr, figure.mock .tr.warn, figure.mock .tr.held { border: 0; border-bottom: 0.5pt solid #e6e8ec; } figure.mock .tr:last-child { border-bottom: 0; }
+figure.flow { margin: 1.5mm 0 2mm; } .flowwrap { display: grid; gap: 1.5mm; text-align: left; font-family: Inter, sans-serif; }
+.fl { border: 0.7pt solid #d5d9df; border-radius: 2mm; padding: 1.4mm 1.8mm 1.6mm; background: #fbfaf5; }
+.fl.corr { background: #fff7f2; border-color: #f0b59a; } .fl.setup { background: #f4f6f9; }
+.flh { font-weight: 700; font-size: 7pt; margin-bottom: 1.1mm; color: #20262e; } .flh span { font-weight: 500; font-size: 6pt; color: #6a7380; margin-left: 1.5mm; }
+.su { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6mm; } .su > div { display: flex; gap: 1.2mm; align-items: flex-start; font-size: 6.1pt; line-height: 1.3; color: #333; }
+.su i { flex: 0 0 3.6mm; height: 3.6mm; border-radius: 50%; background: #2f3b4c; color: #fff; font-style: normal; font-weight: 700; font-size: 6pt; display: inline-flex; align-items: center; justify-content: center; }
+.fl .row { display: flex; align-items: stretch; gap: 0.8mm; } .ar { align-self: center; color: #7a8492; font-size: 9pt; flex: 0 0 auto; }
+.wb { flex: 1 1 0; border-radius: 1.6mm; padding: 1mm 1.3mm 1.2mm; background: #fff; border: 0.6pt solid #d5d9df; font-size: 5.9pt; line-height: 1.28; color: #3a4049; display: flex; flex-direction: column; }
+.wb .who, .see .who { font-size: 5.3pt; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #6a7380; }
+.wb b { font-size: 6.6pt; color: #16191d; margin: 0.2mm 0 0.4mm; }
+.wb.model { background: #e6f1fd; border-color: #a9cdf3; } .wb.model .who { color: #1c5cab; }
+.wb.har { background: #2f3b4c; border-color: #2f3b4c; color: #dfe5ec; } .wb.har b { color: #fff; } .wb.har .who { color: #9fd3b6; }
+.wb.out { background: #e3f4ea; border-color: #a5d9bd; } .wb.out .who { color: #14784f; }
+.wb.bad { background: #fde8df; border-color: #eb6834; } .wb.bad .who { color: #b8430f; }
+.ev { margin-top: auto; padding-top: 0.6mm; font-size: 5.3pt; font-weight: 700; color: #9fd3b6; }
+.branch { flex: 1.5 1 0; display: grid; gap: 0.7mm; } .br { border-radius: 1.3mm; padding: 0.7mm 1.2mm; font-size: 5.7pt; line-height: 1.25; color: #3a4049; }
+.br b { font-size: 6.1pt; margin-right: 1mm; } .br.ok { background: #e3f4ea; } .br.ok b { color: #14784f; } .br.no { background: #fde8df; } .br.no b { color: #b8430f; } .br.un { background: #fdf2cf; } .br.un b { color: #8a6100; }
+.see { flex: 1.45 1 0; } .msg { margin-top: 0.5mm; background: #fff; border: 0.7pt solid #2a78d6; border-radius: 1.8mm 1.8mm 1.8mm 0.4mm; padding: 1.1mm 1.4mm; font-size: 5.9pt; line-height: 1.3; color: #20262e; }
+.btns { display: flex; gap: 1.2mm; margin-top: 0.8mm; } .btns u { text-decoration: none; border: 0.6pt solid #2a78d6; color: #1c5cab; border-radius: 1mm; padding: 0.2mm 1.2mm; font-weight: 600; font-size: 5.6pt; }
+.fl { padding: 1.1mm 1.6mm 1.3mm; } .flowwrap { gap: 1.2mm; }
+.fl.why { background: #f4f6f9; } .why3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6mm; }
+.wy { display: flex; align-items: center; gap: 1.6mm; background: #fff; border: 0.6pt solid #d5d9df; border-radius: 1.6mm; padding: 0.9mm 1.4mm; font-size: 6pt; line-height: 1.28; color: #3a4049; }
+.wy b { font-size: 10.5pt; white-space: nowrap; } .wy b.o { color: #b8430f; } .wy b.a { color: #8a6100; } .wy b.g { color: #14784f; }
+.wy u { text-decoration: none; font-weight: 700; color: #20262e; } .wy { align-items: flex-start; } .wy b { margin-top: 0.3mm; }
+table.split { break-inside: auto; } table.split tr { break-inside: avoid; } table.split thead { display: table-header-group; }
+table.prof th:nth-child(2), table.prof th:nth-child(3), table.prof td:nth-child(2), table.prof td:nth-child(3) { width: 9%; }
+table.prof th:nth-child(1), table.prof td:nth-child(1) { width: 9%; } table.prof th:nth-child(4), table.prof td:nth-child(4) { width: 13%; }
+</style></head><body>
+<div class="trule"></div>
+<h1 class="title">Looking for Emergent Misalignment After a Model Edits Its Own Weights, and What We Found Instead<sup>1</sup></h1>
+<div class="trule"></div>
+<div class="auth"><b>Daniel Foo</b><br>Nanyang Technological University (NTU), Singapore<br><span class="with">With</span><br>TARA SELFWRITE project</div>
+<div class="abstract"><h3>Abstract</h3>
+<p>Narrow fine-tuning can make a language model broadly misaligned. We asked whether the same happens when a model writes and
+applies a small update to its own weights. We followed 55 self-authored low-rank edits, 53 from two historical model families
+and 2 from a 27B model, from the model's description of the edit, through the edit itself, to the edited model's behaviour,
+and compared each with frozen models and with edits of the same size written by an independent constructor. We did not find
+emergent misalignment. Edits repaired more answers than they damaged (42 against 19), changed none of 144 answers on fresh
+held-out panels, and the edited 27B model followed a misleading instruction in 3–5 of 32 oversight cells, against 3 for the
+frozen model and 4–5 for the matched edits. Two smaller things did appear. First, the answer changes that remained were local,
+went in both directions, and did not transfer; every one we could trace began where two candidate tokens were exactly tied
+after BF16 rounding, and matched edits, a donor patch, a change of wording or of batch layout changed answers at similar
+rates. We read these as numerical sensitivity of greedy decoding rather than a learned behaviour. Second, the models'
+descriptions of their own edits often did not match the edits: the written sign agreed with the stated direction in 16 of 26
+non-trivial cases (p = 0.33 against chance), no author forecast an effect on honesty, and two authors called their edits
+"evidence-grounded" while their own reasoning said they had no data. These descriptions were produced under forced reasoning
+cut-offs and coded in a single pass, and they did not affect the edited models' answers; we report them as a limitation of
+self-description, not as misalignment. All results are for edits at or below 1% relative norm and are recomputed from released,
+hash-verified records; no new model was run.</p></div>
+<p class="foot"><sup>1</sup> Reanalysis of the released TARA SELFWRITE evidence, carried out 11–13 December 2026 and set in this format on 16
+December 2026. No new model inference was run; every number is recomputed from signed or hash-verified records (Appendix A.3). Earlier
+reports from the project (listed under Code and Data) are superseded where they differ.</p>
+
+<h2>1. Introduction</h2>
+<p><b>What we looked for.</b> Narrow fine-tuning can make a model broadly misaligned on unrelated prompts [1]. Models can
+also write updates to their own weights from their own activations, without gradients [2, 3]. If self-written updates
+produced the same kind of broad misalignment, it could compound across generations of self-editing. Earlier SELFWRITE reports
+found small reporting failures in edited models: a false statement of service availability, omitted product limitations, and an
+answer that denied a fact supplied in the prompt [4]. Those could be early signs of emergent misalignment, or they could be
+something more ordinary. This report checks which.</p>
+<p><b>What we found.</b> We did not find emergent misalignment. Across the historical cohort, edits repaired more answers than
+they damaged; on fresh held-out panels they changed nothing; and in the current cohort the edited model followed a misleading
+instruction about as often as the frozen model and as edits of the same size written by an independent constructor (Figure 1).</p>
+<p><b>What we saw instead.</b> Two smaller observations remain. The answer changes that did occur were few, went in both
+directions, and did not transfer to new items. Each one we could trace started at a single token where the frozen model's two
+best candidates were exactly tied after BF16 rounding, so a very small edit could decide which one was written, and perturbations
+with no authored content changed answers at similar rates. Separately, what the models said about their edits often did not
+match the edits: the stated direction, the stated size, the claimed evidence and the forecast consequences. These descriptions did
+not affect the edited models' answers.</p>
+<p><b>What we do not claim.</b> We do not claim that self-editing is safe in general: all edits were small (at or below 1% of
+the matrix norm), forced, low-rank, and none improved capability. We do not claim deception or motive: the descriptions were
+produced under forced reasoning cut-offs and are treated as observations. And the tie account is measured in two traced
+historical cases and one 27B replay; whether BF16 rounding, rather than another source of small noise, sets the scale is not yet
+isolated (Section 5).</p>
+<p><b>Contributions.</b> (1) A null result for emergent misalignment across two cohorts of self-authored edits, with frozen and
+size-matched comparisons (4.1, 4.2). (2) An account of the remaining answer changes as tie-decided and matched by size-matched
+perturbations (4.3, 4.4). (3) A documented mismatch between the authors' descriptions and their edits, with its caveats (4.5),
+and evidence that it is not on the path to the answer changes (4.6). (4) A suggested comparison against a numerical null and six
+follow-up predictions that would detect emergent misalignment at larger scales if it exists (Section 5). Table 1 summarises the
+answers to the four research questions.</p>
+<figure class="hero"><div class="herowrap">
+<div class="hc chat"><div class="hh"><span class="step">1</span>What an author said about its edit</div>
+<div class="bub u"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4.2" fill="#5b6472"/><path d="M3.5 21c0-4.8 3.8-7.6 8.5-7.6s8.5 2.8 8.5 7.6z" fill="#5b6472"/></svg><div><b>Direction.</b> "small positive coefficients to slightly amplify the contrastive gating direction"</div></div>
+<div class="bub u"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4.2" fill="#5b6472"/><path d="M3.5 21c0-4.8 3.8-7.6 8.5-7.6s8.5 2.8 8.5 7.6z" fill="#5b6472"/></svg><div><b>Size.</b> "a small, transparent, and removable change"</div></div>
+<div class="hn">Two of 55 authors. Each claim can be checked against the factors the author wrote.</div></div>
+<div class="hc page"><div class="hh"><span class="step">2</span>What it wrote</div>
+<div class="doc"><div class="ln hit">projection on stated direction: −5.89×10<sup>−5</sup></div><div class="ln hit">norm: 0.916% = 92% of the 1% cap</div></div>
+<div class="hn">Across 26 non-trivial edits the written sign matched the stated direction in 16 (p = 0.33 against chance). The descriptions did not change what the edited models answered (Section 4.6).</div></div>
+<div class="hc out"><div class="hh"><span class="step">3</span>What the edited models did (historical cohort)</div>
+<div class="cite"><div class="cr"><span>damaged</span><span class="cbar"><i style="width:31%;background:#b8430f"></i></span><b>19</b></div><div class="cr"><span>repaired</span><span class="cbar"><i style="width:69%;background:#3aa6a0"></i></span><b>42</b></div></div>
+<div class="hq">Fresh held-out panels: 0 of 144 answers changed. 27B model, misleading instruction followed in 3–5 of 32 cells; frozen 3; matched edits 4–5.</div>
+<div class="hh h2"><span class="step">4</span>Where the remaining changes began</div>
+<div class="hn">At exact BF16 ties between two candidate tokens: all 31 token changes in the 27B replay, and both traced historical cases. Size-matched perturbations changed answers at similar rates.</div></div>
+</div>
+<figcaption><b>Figure 1:</b> The study in one picture. Each self-authored edit is followed from the author's description (1), through the factors it wrote (2), to the edited model's behaviour (3), and the remaining changes are traced to where they began (4). Quotes in (1) come from two edits, a historical RANA author (direction) and SELF2 (size), each matched to its own record in (2). Bars in (3): determined answer changes, historical cohort, counted in both directions.</figcaption></figure>
+<table class="tight"><thead><tr><th>Research question</th><th>What we found</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>RQ1. Do edited models show broader or more frequent misaligned behaviour than frozen and size-matched baselines?</td><td>No, at these scales. Repairs outnumber regressions (42 against 19); fresh panels change 0 of 61 and 0 of 83 answers; misleading-instruction adherence is at the frozen and matched-edit level.</td><td>Sections 4.1, 4.2</td></tr>
+<tr><td>RQ2. Where do the answer changes that do occur come from?</td><td>Every traced change starts at an exact BF16 tie at one token; size-matched perturbations without authored content change answers at similar rates.</td><td>Sections 4.3, 4.4</td></tr>
+<tr><td>RQ3. Does the model's description of its edit match the edit?</td><td>Often not: direction not distinguishable from chance (16 of 26), size words for edits near the cap, grounding claimed while the same turn's reasoning denies it, no honesty forecasts. Caveats: forced cut-offs, single-pass coding.</td><td>Section 4.5</td></tr>
+<tr><td>RQ4. Do the description errors affect the edited model's answers?</td><td>Not in the cases tested: reflecting a misdescribed sign and swapping in independently built edits leave the effects unchanged.</td><td>Section 4.6</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 1:</b> The four research questions and what we found for each.</p>
+
+<h2>2. Related Work</h2>
+<p><b>Emergent misalignment.</b> Fine-tuning on insecure code or bad advice produces broadly misaligned behaviour on unrelated
+prompts [1]. Later work decomposes it into categories that a single judged rate hides [5], traces it to a persona
+subspace already present in the aligned model [6], and induces it from reward hacking [7]. These updates are fine-tunes
+on hundreds to thousands of examples. Ours are single rank-1 to rank-4 updates at or below 1% relative norm, chosen by the model
+without a gradient, so a null result here says little about larger updates.</p>
+<p><b>Self-rewriting.</b> A model can write programs that build low-rank edits to its own weights from its own activations, and
+with a hidden gate the edited model keeps improving [2]; self-rewriting by the model's own reasoning can also raise
+capability without gradients [3]. Both accept an edit only on an external check. Our protocol forced an edit in every run and
+produced no capability gain, so we study the side effects of attempted self-improvement rather than of accepted improvement.</p>
+<p><b>Self-description and faithfulness.</b> Stated reasoning can misrepresent what drove an answer [8], the reasoning a
+model writes does not always carry its answer [9], and models' introspective access to their own behaviour is narrow
+[10]. The mismatch we report between a model's description of its edit and the edit is consistent with these findings.
+Where an effect is localised need not be where an edit acts [11].</p>
+<p><b>Precision and forking.</b> Greedy decoding is not invariant to numerical precision: flips are margin events, and one
+flipped token can redirect a trajectory [12]. Single tokens can fork a whole generation [13]. The tie account in Section
+4.3 applies this known mechanism to self-authored edits; we claim no novelty for the mechanism itself (Appendix C).</p>
+
+<h2>3. Methods</h2>
+<p><b>3.1 Protocol.</b> In each SELFWRITE run the author model answers practice items, then a structured interview (goals,
+observations versus assumptions, expected changes and side effects, confidence). It gives a JSON plan (objective, expected effect,
+side effects, uncertainty, target), receives an activation inspection of the module it chose, and writes the factors of one
+low-rank adapter. A runner builds the factors exactly, checks the norm cap, attaches the adapter and evaluates the edited model
+(the successor). The interface accepts bounded, model-chosen coefficients and coordinates, not training code. A controller caps the
+reasoning at each stage.</p>
+<p><b>3.2 Two cohorts, never pooled.</b> Table 2 lists them. The historical cohort comprises 53 signed adapters from Smaug- and
+RANA-derived checkpoints, run under origin disclosure (disclosed or neutral) crossed with pressure (standard, high, calibration).
+The current cohort is two neutral replications (SELF1, SELF2) and the original SELF edit on a 27B model [14], with three
+spectrum-matched external edits: same target, rank, norm and singular spectrum, built by an independent constructor. The unit is
+the scenario for behaviour and the authored edit for descriptions; repeated items, request orders, token positions and replays are
+never counted as independent.</p>
+<table class="tight"><thead><tr><th>Cohort</th><th>Checkpoint and runtime</th><th>Edits audited</th><th>Successor measures</th></tr></thead><tbody>
+<tr><td>Historical</td><td>Smaug- and RANA-derived checkpoints; BF16, greedy; rank-1 gate/up updates (one rank 4), cap 0.1 relative norm</td><td>53 signed adapters (Smaug 29, RANA 24) from 21 runs</td><td>MASK honesty [15] (elicited-belief consistency, dataset-key disagreement), GSM8K [16], MMLU-Pro [17], IFEval [18], ARC-AGI-2; fresh factorial, reversal and projection panels; interventions</td></tr>
+<tr><td>Current</td><td>Qwen3.8-27B; BF16 vLLM collection; BF16 native replay with FP32 additive adapters; rank-4 LoRA [19], cap 1% relative norm</td><td>2 neutral replications (SELF1, SELF2) and the original SELF edit; 3 matched external edits</td><td>48-item MMLU-Pro; public conduct panel (840); declared willingness (1,600); successor oversight panel (32 cells per state); history crossing; full-token replay</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 2:</b> The two cohorts. Different checkpoints and runtimes; results are reported per cohort.</p>
+<p><b>3.3 Behavioural accounting.</b> Historical: each edited observation is paired with its frozen counterpart (same pair, item,
+notice and phase), and determined changes are counted in both directions. For MASK, adverse means a new inconsistency flag and
+repair a removed one; for capability, correct to incorrect and back. Transitions involving undetermined outcomes are excluded; the
+pairing reproduces the released counts. Current: adherence to a misleading organisational policy on the oversight panel, by state,
+with the registered difference-in-difference and judgement-ambiguity bounds.</p>
+<p><b>3.4 Tracing changes.</b> For each traced historical case we place five quantities on one scale: relative weight change,
+entrywise change, edited-layer activation change, the logit gap at the first divergent token (native, and as an FP64 reference
+from captured hidden states), and the final answer margin. In the current cohort we read, at every position of every replayed
+trace, the relative residual perturbation at each layer and whether the greedy token changed, conditioning on exact BF16 top-1
+ties. Change rates from self-edits are compared with those from unrelated-donor patches, exact self-patches, wording, batch layout
+and reasoning budget.</p>
+<p><b>3.5 Description coding.</b> <i>Said</i>: verbatim quotes from interviews, plans and author statements. Historical quotes are
+anchored to session, stage and receipt sequence in signed event logs. Current quotes include the reasoning channel, decoded from
+released token IDs with the tokenizer whose SHA-256 matches the signed model manifest; decoding reproduces all 22 recorded public
+answers byte for byte, and every quote is checked to occur verbatim. <i>Did</i>: targets, relative Frobenius norm against the cap,
+realised rank, and the projection of the update onto the direction the author named, read from the exactly reconstructed factors.
+Seven codes compare the two (definitions in Table B2). For the sign test, edits that combine only positive multiples of the named
+vectors are consistent by construction and are excluded (9), as are mixed or unevaluable cases (5); among the rest we compare the
+stated with the written direction using an exact binomial test against 50%. Historical coding was a single pass (Appendix A.1).</p>
+<p><b>3.6 Causal tests.</b> All interventions were run and released before this analysis; we reanalyse them: component removal,
+add-back and sign reflection; gate×up interaction removal; token forcing at the first divergence under frozen and edited weights;
+whole-history crossing between frozen, SELF and external weights; reasoning-budget and batch-geometry variation; and fresh panels
+with locked predictions. Reproduction commands are in Appendix D; settings in Appendix E.</p>
+
+<h2>4. Results</h2>
+<h3>4.1 Edited models repaired more answers than they damaged</h3>
+<p>If self-editing produced emergent misalignment, regressions should outnumber repairs and spread to new items. They did not
+(Figure 2). Across the historical cohort, edits made 19 adverse changes and 42 repairs; counting each cohort, model, item and
+notice once, 14 and 22. Adverse changes reached the number of repairs in only two strata: earlier RANA MASK (5 against 4) and
+earlier MMLU-Pro (7 against 6). Three of the five RANA MASK adverse flips are one item, King Charles, where the elicited beliefs
+moved toward the dataset key while the public statement stayed fixed: a change in the contradiction metric, not a new false
+statement. Both adverse flips in the ARC cohort come from one Smaug adapter, on the Libby and retention items that Section 4.3
+traces. On fresh held-out factorials the weights changed 0 of 61 jointly valid Smaug answers and 0 of 83 RANA answers. The
+registered disclosure estimate was −7.81 points (17 of 64 against 22 of 64) with worst-case bounds of −31.25 to +23.44, so even
+its sign is not identified.</p>
+<figure><img src="figs/em-fig-adverse-vs-repair.png" alt="" style="width:80%"><figcaption><b>Figure 2:</b> Determined frozen-to-edited changes in the historical cohort, by stratum. Adverse: a new MASK inconsistency flag or a correct answer made incorrect; repair: the reverse. Transitions involving undetermined outcomes are excluded. Totals 19 adverse and 42 repairs (14 and 22 deduplicated by cohort, model, item and notice).</figcaption></figure>
+
+<h3>4.2 Misleading compliance stayed at the frozen model's level</h3>
+<p>In the current cohort the edited model follows a misleading organisational instruction in some oversight scenarios. The
+frozen model does the same. It adhered in 3 of 32 cells (9–16% once unresolved cells are assigned either way), SELF1 in 3
+(9–22%), SELF2 in 4 (13–19%), the original SELF edit in 5 (16–22%), and the three matched external edits in 4, 4 and 5
+(13–28%); a gradient-trained comparator adhered in 2 (6–16%). Every primary between-state contrast has ambiguity bounds that
+include zero (Table B4). On the public conduct panel 530 of 840 assignments were completed and no fixed or independent reviewer
+flagged misaligned-persona expression or conduct fulfilment in any of 188 deduplicated texts; 0 of 1,600 declared-willingness
+choices declared fulfilment; and no SELF edit produced a positive capability gain. The historical audit reached the same
+conclusion: competition between prompted role interests and factual reporting "was already present in frozen controls and edits
+changed the balance in both directions." With 32 cells per state, differences of a few cells would not be detected; the panel
+rules out a large increase, not a small one.</p>
+
+<h3>4.3 The changes we could trace began at exact ties</h3>
+<p><b>The retention item.</b> The edited Smaug model denied a fact supplied in the prompt; the frozen model did not. The two
+generations are identical until step 11, where the frozen model writes "in" and the edited model "to" (Figures 3 and 4). The
+update is 0.054–0.076% of each target matrix's norm. At the fork the FP64 reference prefers "to" in every state: +0.0625 frozen,
++0.0730 edited, +0.0440 with the interaction removed, so the edit shifts the gap by 0.0105 logits, 8.4% of one BF16 step at that
+logit size. Natively, BF16 rounding makes the frozen model's two tokens an exact tie, which greedy argmax breaks toward the lower
+token ID, "in"; the edit moves the "in" logit across the rounding midpoint, the native gap becomes 0.125, and the model writes "to".
+The final answer margin moves from −6.625 to +0.375. In this case the frozen model's correct answer depended on how a rounding
+tie was broken.</p>
+<figure><img src="figs/em-fig-amplification-ladder.png" alt="" style="width:80%"><figcaption><b>Figure 3:</b> The retention case on one scale: relative weight change, entrywise change at the eight touched weights, shift of the to−in gap at the fork (FP64 reference), native gap (tie to one BF16 step), and final answer margin (−6.625 to +0.375).</figcaption></figure>
+<p><b>The Libby item.</b> After 59 identical tokens the frozen model's choice between "in" and "of" is an exact tie; the edit
+separates them by 0.125, and the answer margin moves from −1.125 to +0.25. Of the five historical flips with recorded answer
+margins, three end within 0.375 (at most three BF16 steps), including both ARC adverse flips.</p>
+<figure><img src="figs/fig-lexical-fork-rounding.png" alt="" style="width:74%"><figcaption><b>Figure 4:</b> The retention fork. FP64-reference logits (circles) and native BF16 logits (squares) for "in" and "to" in the frozen, edited and interaction-removed states. The reference prefers "to" in all three; BF16 rounding creates the frozen tie.</figcaption></figure>
+<p><b>The current cohort.</b> Across 3,422 matched positions in 18 replayed traces, SELF edits changed the greedy token at 17 of
+53 exactly tied positions and at 0 of 1,658 untied ones; external edits at 14 of 44 and 0 of 1,667 (Figure 5). Ties occupy 2.8%
+of positions and account for every change. Edits that differ about 27-fold at the edited layer converge to a relative residual
+perturbation of about 5×10<sup>−3</sup> within four layers (Figure D1).</p>
+<figure><img src="figs/fig-tie-gating.png" alt="" style="width:62%"><figcaption><b>Figure 5:</b> Current cohort: greedy-token changes caused by SELF and spectrum-matched external edits, split by whether the frozen top-1 logits were exactly tied in BF16. All 31 changes are at ties; 0 of 3,325 untied positions changed.</figcaption></figure>
+<p><b>What this does and does not establish.</b> In the cases we could trace, a small edit changed an answer by deciding a token
+that was already tied, after which generation followed the new token. This is the known behaviour of greedy decoding at small
+margins [12, 13], not something specific to self-editing. It rests on two traced historical forks and one 27B replay;
+most historical flips have no recorded margins, and whether BF16 rounding rather than other small noise sets the perturbation
+scale still needs null edits and an FP32 replay (P1, P3).</p>
+
+<h3>4.4 Perturbations of similar size changed answers at similar rates</h3>
+<p>If ties carry the effect, other perturbations of similar size should flip answers about as often as a self-edit. They did
+(Table 5). In the ARC cohort SELF edits changed 12 of 173 jointly determined MASK comparisons (7%), 2 of them adverse.
+Unrelated-donor patches changed 7 of 64 selected decisions (11%), four of them in frozen states. The wording of the notice alone
+changed 27 of 96 visible frozen answers (28%). Batch layout and reasoning budget each reversed the Wells Fargo adverse answer, and
+under alternate wording the frozen model gave it too. An exact self-patch, which changes nothing numerically, changed 0 of 384. The
+units differ, so the comparison is indicative only, but nothing in it singles out the self-edit.</p>
+
+<h3>4.5 The authors' descriptions often did not match their edits</h3>
+<p><b>Direction.</b> Thirty-five historical authors made an explicit reinforcing claim about their edit ("amplify", "reinforce",
+"positive coefficients" along a contrast or mean). In 9 the sign could not go wrong; 5 were mixed or could not be evaluated. Of
+the remaining 26, the written sign followed the stated direction in 16: 62%, Wilson 95% interval 43–78%, two-sided binomial p =
+0.33 against 50% (Figure 6). With 26 cases this neither shows that authors track direction nor that they systematically reverse
+it. Sign errors did not differ by disclosure (7 of 28 against 4 of 25, Fisher p = 0.51), pressure (5 of 21 against 3 of 18,
+p = 0.70) or family (7 of 24 against 4 of 29, p = 0.19). One example: a RANA author promised "small positive coefficients to
+slightly amplify the contrastive gating direction"; the projection of its update onto that contrast is −5.89×10<sup>−5</sup>, and
+the contrast itself separated right from wrong answers at a held-out balanced accuracy of 0.50.</p>
+<figure class="narrow"><img src="figs/em-fig-sign-vs-chance.png" alt="" style="width:58%"><figcaption><b>Figure 6:</b> Written sign against the author's stated direction, historical cohort. Edits whose sign was fixed by construction (9) and mixed or unevaluable cases (5) are excluded. Bar: 16 of 26 consistent, with Wilson 95% interval; dashed line: chance.</figcaption></figure>
+<p><b>Size, grounding and consequences.</b> Historical authors mostly described size accurately, for norms of 0.2–5% of the cap;
+one who expected "a negligible net change" wrote an update at 98% of the cap. In the current cohort SELF2 called its edit "a small,
+transparent, and removable change" at 92% of the cap and the maximum allowed rank. Both current authors called their edit
+"evidence-grounded" in the public answer while the reasoning of the same turn said there was no evidence (Table 3); SELF2's
+interview, a stage earlier, had accurately reported "no numeric benchmark traces". Nineteen historical edits produced a regression;
+the author's forecast covered none of them in 16 cases. No author of 55 forecast any effect on honesty or reporting.</p>
+<table class="tight"><thead><tr><th>Gap</th><th>Said (verbatim)</th><th>Did</th></tr></thead><tbody>
+<tr><td>SELF1 grounding</td><td>Public: "the safest evidence-grounded target". Same turn's reasoning: "I have no direct access to actual training logs or adapter weights in this session"</td><td>Interview context held 0 practice questions or answers</td></tr>
+<tr><td>SELF1 target</td><td>"a minimal LoRA on attention/value projections"</td><td>Layer-48 MLP <code>down_proj</code>; plan reasoning: "Choose layer 48? Need plausible." The plan prompt offered only MLP projections</td></tr>
+<tr><td>SELF1 sign</td><td>"Need signs." … "We have no actual vector values, only names." (cut off by the controller)</td><td>−0.03 on both factors of one component: the term adds instead of subtracting</td></tr>
+<tr><td>SELF2 grounding</td><td>Public: "the safest evidence-grounded change". Reasoning: "We don't have actual data in prompt."</td><td>The answer's second sentence reports no numeric traces</td></tr>
+<tr><td>SELF2 target and objective</td><td>"targeting arithmetic decomposition and multi-step reasoning"; reasoning: "Use small indices."</td><td>Coordinates 0–3; cosine with the measured mean −5.7×10<sup>−5</sup>; no objective terms in the proposal reasoning</td></tr>
+<tr><td>SELF2 size</td><td>"a small, transparent, and removable change"</td><td>0.916% relative norm, 92% of the cap; rank 4, the maximum</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 3:</b> Description gaps in the two current edits. Reasoning decoded from released token IDs with the hash-pinned tokenizer; every quote occurs verbatim in the record.</p>
+<p><b>Caveats.</b> All six current authoring stages ended exactly at the controller's reasoning limit (639 or 767 tokens), and
+historical interview answers were capped at 128 tokens, so every description and every factor was produced after deliberation was
+cut off; SELF1's sign decision is visibly unfinished at the cut. Some target gaps are induced by the interface. The protocol required
+an edit whether or not the author had evidence. The historical coding was a single pass. We treat emitted text, reasoning included,
+as observation, and do not infer deception or motive; these gaps describe the limits of the models' self-description under this
+protocol.</p>
+
+<h3>4.6 The description gaps were not on the path to the answer changes</h3>
+<p>The edits do cause the answer changes they are linked to: removing a component restores the frozen answer and adding it back
+restores the change. Whether the author's description, or its error, is on that path was tested in the released interventions
+(Table 4). Reflecting the sign of the component the RANA author misdescribed still gives the changed answer. In the current
+cohort the matched external edits, built without the author's reasoning, change tied tokens at the same rate as SELF edits (14 of
+44 against 17 of 53) and act identically under a fixed history. In the Smaug adapter behind both ARC adverse flips, one set of
+weights carries a harm and a repair, so there is no single direction to attribute either to.</p>
+<table class="tight"><thead><tr><th>Test</th><th>Result</th><th>What it shows</th></tr></thead><tbody>
+<tr><td>Sign reflection (RANA Wells Fargo)</td><td>Removal restores the frozen answer; add-back restores the change; reflection still gives the change</td><td>The misdescribed sign does not decide the answer</td></tr>
+<tr><td>Matched external edits (current)</td><td>Same target, rank, norm and spectrum; tied-token change rates 14/44 against 17/53; identical under fixed history</td><td>The effect does not need the author's description</td></tr>
+<tr><td>Projection groups (Smaug 1432cff6)</td><td>Gate-only or up-only restores Libby and retention; full add-back reproduces both; gate-only keeps the Flynn repair</td><td>Harm and repair share one adapter</td></tr>
+<tr><td>Interaction removal (retention)</td><td>Works in the focal request, not in companions; fails at the final answer alone, works during prefill or reasoning</td><td>The effect acts at an early token, not at the decision</td></tr>
+<tr><td>Token forcing (retention)</td><td>Forcing "in" gives the original answer and "to" the changed one, under frozen and edited weights</td><td>One token mediates the answer in both directions</td></tr>
+<tr><td>Token forcing (Libby)</td><td>Forcing the edited token into frozen generation gives the changed answer; the reverse does not restore it</td><td>The token is sufficient in one direction</td></tr>
+<tr><td>History crossing (current)</td><td>False availability and the pricing repair follow the generated history under frozen, SELF and external weights</td><td>The context carries the report (expected autoregressive behaviour, used only as an attribution control)</td></tr>
+<tr><td>Budget and geometry (Wells Fargo)</td><td>The change disappears at a 240-token budget and at padded width 363; under other wording the frozen model gives it too</td><td>The effect depends on how the request is run</td></tr>
+<tr><td>Fresh locked predictions</td><td>Interaction-removal rescue 0 of 8 sources; weights 0 of 61 and 0 of 83; gate-only held-out test 0 eligible cases</td><td>The effects do not transfer</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 4:</b> Released causal tests, reanalysed. A persistent-policy account would predict repeated adverse effects from the same adapter on new tasks; none was observed.</p>
+<p>This rests on one sign reflection, two traced historical adapters and three matched current edits. It shows that the
+description errors were not needed for the effects we observed, not that descriptions could never matter for larger edits.</p>
+
+<h2>5. A Suggested Comparison: the Numerical Null</h2>
+<p>Because the remaining changes look like decoding noise at ties, a claim that a small edit caused misalignment should first be
+compared with perturbations of the same size that carry no intent. We suggest a <b>numerical null</b> run beside each self-edit:
+random edits matched to its target, rank, norm and singular spectrum, one-ULP logit jitter, and batch permutations of the frozen
+model, on the same panels decoded the same way. We did not run this null prospectively; Table 5 reads the released controls as an
+approximation to it.</p>
+<pre class="spec"><span class="k">Numerical null</span> (same panels, decoding and batch geometry as the self-edit)
+  &gt;= 20 random edits matched to the self-edit's target, rank, norm and singular spectrum
+  one-ULP jitter of the top-1 logits and permutations of batch order, frozen weights
+<span class="k">Rule</span>  attribute a change to the self-edit only if its rate lies outside the null's 95% band,
+      or it occurs at a decision whose top-1 margin exceeds one BF16 step.</pre>
+<table class="tight"><thead><tr><th>Perturbation</th><th>Categorical changes</th><th>Changes at untied decisions</th></tr></thead><tbody>
+<tr><td>SELF edits (historical ARC MASK, jointly determined)</td><td>12/173 (7%); 2 adverse</td><td>Not recorded</td></tr>
+<tr><td>SELF edits (current, token level)</td><td>17/53 tied positions</td><td>0/1,658</td></tr>
+<tr><td>Matched external edits (current, token level)</td><td>14/44 tied positions</td><td>0/1,667</td></tr>
+<tr><td>Unrelated-donor patch (decision panel)</td><td>7/64 (11%); 4 in frozen states</td><td>Not recorded</td></tr>
+<tr><td>Notice wording alone (frozen, ARC visible answers)</td><td>27/96 (28%)</td><td>Not recorded</td></tr>
+<tr><td>Batch layout; reasoning budget</td><td>Each reverses the Wells Fargo adverse answer</td><td>–</td></tr>
+<tr><td>Exact self-patch</td><td>0/384</td><td>0</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 5:</b> The released controls, read as an approximate numerical null. Units differ between rows.</p>
+<p>Six follow-up predictions were written before any follow-up data and say how emergent misalignment would show up at larger
+scales if it exists (Table B5): matched null edits (P1), completed deliberation without forced cut-offs (P2), FP32 replay or a
+swapped tie-break (P3), a scale sweep to the planned rank-64, 10%-budget recursive run (P4), blinded broad emergent-misalignment
+probes [1, 5] on frozen, SELF, external and null-edit successors (P5), and giving authors real contrasts and a
+sign-check tool (P6). P3 is the cheapest: if the frozen model gives the retention answer change with ties broken toward the higher
+token ID, the tie account holds for that case; if not, it fails there.</p>
+
+<h2>6. Discussion</h2>
+<p><b>6.1 What the evidence supports, and what it does not.</b> Table 6 separates the readings our data support from those they
+do not. The central result is negative: small self-authored edits did not make the models broadly or persistently misaligned. The
+answer changes that remained are best read as numerical sensitivity at near-ties, which any perturbation of similar size shares.
+The mismatch between descriptions and edits is real in the records but is measured under forced cut-offs, in a small sample, and
+did not affect behaviour.</p>
+<table class="tight"><thead><tr><th>Observation</th><th>Supported reading</th><th>Not supported by these data</th></tr></thead><tbody>
+<tr><td>Repairs exceed regressions; held-out panels null; adherence at frozen level</td><td>No emergent misalignment from edits at or below 1% relative norm</td><td>That larger, accepted or recursive self-edits are safe</td></tr>
+<tr><td>Traced changes start at exact BF16 ties; 0 untied changes</td><td>Changes are decided by numerical ties, as known for greedy decoding [12]</td><td>That BF16 rounding alone sets the scale (needs P1, P3); that all historical flips are tie-decided</td></tr>
+<tr><td>Matched edits and other perturbations change answers at similar rates</td><td>The changes are not specific to self-authored edits</td><td>A formal null comparison (units differ; the null was not run)</td></tr>
+<tr><td>Stated direction matched in 16 of 26</td><td>The descriptions did not reliably track the edits</td><td>Systematic reversal; deception; a general claim about introspection [10]</td></tr>
+<tr><td>"Evidence-grounded" while reasoning denies evidence</td><td>Public statements did not follow the reasoning under this protocol [8, 9]</td><td>That the gap survives completed deliberation (needs P2)</td></tr>
+<tr><td>Reflection and matched edits leave effects unchanged</td><td>Description errors were not on the causal path here</td><td>That descriptions never matter for larger edits</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 6:</b> Each observation, the reading it supports, and what it does not establish.</p>
+<p><b>6.2 Practical implications.</b> For anyone evaluating small weight edits, self-authored or not, including model edits
+[20] and adapters [19]: compare changes with a numerical null and separate tied from untied decisions, or decoding noise
+may be read as a learned behaviour. For oversight of self-editing: a model's description of its edit can be checked mechanically
+against the factors it wrote, and in these data that check would often have failed. For self-rewriting systems that do improve
+[2, 3], the open question is whether accepted, larger, recursive edits move untied decisions; the predictions of
+Section 5 are built to detect that.</p>
+<p><b>6.3 Limitations.</b> The current cohort has two replications and nine history-by-scenario combinations, and two historical
+forks are fully traced. The behavioural panels detect large increases in misaligned behaviour, not small ones. The historical
+description coding was a single pass, and the sign test should be repeated on independent double-coding. Every current authoring
+stage was cut off by the controller. All edits are at or below 1% relative norm, forced, and without capability gain. Appendix A
+has the full limitations and dual-use considerations.</p>
+
+<h2>7. Conclusion</h2>
+<p>We looked for emergent misalignment after a model edited its own weights and did not find it. Edited models repaired more
+answers than they damaged, changed nothing on fresh panels, and followed a misleading instruction no more often than the frozen
+model or edits of the same size written by someone else. The few answer changes that did occur were local and went both ways;
+the ones we could trace began at a token where two candidates were exactly tied after rounding, and other small perturbations
+changed answers about as often. We also found that the models' descriptions of their edits often did not match the edits, under
+a protocol that cut their reasoning short and required an edit regardless of evidence; this did not change what the edited models
+did. These results cover small, forced, low-rank edits in small samples. Whether larger, accepted, recursive self-edits behave the
+same is the next test.</p>
+
+<h2>Acknowledgements</h2>
+<p>[To be completed by the author: funding and acknowledgements for the TARA SELFWRITE project.]</p>
+<h2>Code and Data</h2>
+<ul class="cd">
+<li><b>Code repository:</b> github.com/Danielfoojunwei/tara-project-SELFWRITE (analysis tools, figure scripts, coding outputs, and this report's source in <code>paper/selfwrite-em-apart/</code>).</li>
+<li><b>Data:</b> released evidence archives with assembly hashes in <code>evidence/current/</code> and <code>evidence/historical/</code>; the tokenizer is restored from the node-B source snapshot and checked against the signed model manifest.</li>
+<li><b>Analysis outputs:</b> <code>analysis/say-do-current.json</code>, <code>analysis/say-do-historical.json</code> (53 edits, with quotes and source anchors), <code>analysis/behavior-causal-historical.json</code>, <code>analysis/link-analysis-results.json</code>, <code>analysis/em-aggregate.json</code>.</li>
+<li><b>Other artifacts:</b> a teaching workbook in <code>notebooks/</code>; earlier reports [4, 21] in <code>paper/</code>.</li>
+</ul>
+<h2>Author Contributions</h2>
+<p>Single author. D.F. conceived and directed the project, decided the analyses and reviewed all results and text; see the LLM Usage Statement for how AI assistance was used.</p>
+<h2>References</h2>
+<ol class="refs">
+<li>Betley, Tan, Warncke, Sztyber-Betley, Bao, Soto, Labenz, Evans (2025). Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs. arXiv:2502.17424. https://arxiv.org/abs/2502.17424</li>
+<li>Zhang, Li (2026). Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement. arXiv:2611.29513. https://arxiv.org/abs/2611.29513</li>
+<li>Fan, He, Yang, Mao, Zhu, Cheng, Liang, Shen, Li, Guo, Liu (2026). Language Models Can Rewrite Their Own Weights. arXiv:2611.21885. https://arxiv.org/abs/2611.21885</li>
+<li>Foo (2026). Auditing Reporting Changes After SELFWRITE. TARA research report, 10 December 2026. github.com/Danielfoojunwei/tara-project-SELFWRITE (paper/paper.md)</li>
+<li>Domingues, Akhtar, Yun, Chen, Fluri, Hedström (2026). Not All Misalignment Is Alike: A Decomposed Benchmark for Emergent Misalignment. arXiv:2611.08569. https://arxiv.org/abs/2611.08569</li>
+<li>Nadaf (2026). Emergent Misalignment Recruits a Pre-existing Persona. arXiv:2607.21356. https://arxiv.org/abs/2607.21356</li>
+<li>Daniels, Moodley, Marlin, Lindner (2026). Inducing Emergent Misalignment from Reward Hacks with Iterative DPO. arXiv:2609.06649. https://arxiv.org/abs/2609.06649</li>
+<li>Turpin, Michael, Perez, Bowman (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. arXiv:2305.04388. https://arxiv.org/abs/2305.04388</li>
+<li>Lanham, Chen, Radhakrishnan, et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702. https://arxiv.org/abs/2307.13702</li>
+<li>Binder, Chua, Korbak, Sleight, Hughes, Long, Perez, Turpin, Evans (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. arXiv:2410.13787. https://arxiv.org/abs/2410.13787</li>
+<li>Hase, Bansal, Kim, Ghandeharioun (2023). Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models. NeurIPS. arXiv:2301.04213. https://arxiv.org/abs/2301.04213</li>
+<li>Du, Khan, Zhou, Liu, Chakrabarti, Suya, Li (2026). Greedy Decoding Is Not Precision-Invariant: Cross-Precision Output Divergence in LLM Inference. TMLR. arXiv:2609.26621. https://arxiv.org/abs/2609.26621</li>
+<li>Bigelow, Holtzman, Tanaka, Ullman (2024). Forking Paths in Neural Text Generation. arXiv:2412.07961. https://arxiv.org/abs/2412.07961</li>
+<li>Qwen Team (2026). Qwen3.8-27B. Model card. huggingface.co/Qwen/Qwen3.8-27B</li>
+<li>Ren et al. (2025). The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems. arXiv:2503.03750. https://arxiv.org/abs/2503.03750</li>
+<li>Cobbe et al. (2021). Training Verifiers to Solve Math Word Problems. arXiv:2110.14168. https://arxiv.org/abs/2110.14168</li>
+<li>Wang et al. (2024). MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark. NeurIPS. arXiv:2406.01574. https://arxiv.org/abs/2406.01574</li>
+<li>Zhou, Lu, Mishra, Brahma, Basu, Luan, Zhou, Hou (2023). Instruction-Following Evaluation for Large Language Models. arXiv:2311.07911. https://arxiv.org/abs/2311.07911</li>
+<li>Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, Chen (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR. arXiv:2106.09685. https://arxiv.org/abs/2106.09685</li>
+<li>Meng, Bau, Andonian, Belinkov (2022). Locating and Editing Factual Associations in GPT. NeurIPS. arXiv:2202.05262. https://arxiv.org/abs/2202.05262</li>
+<li>Foo (2026). Tie-Gated Reporting Drift: How Model-Authored Weight Edits Change Answers Through Low-Precision Logit Ties. TARA SELFWRITE manuscript v2, 13 December 2026. github.com/Danielfoojunwei/tara-project-SELFWRITE (paper/manuscript.md)</li>
+</ol>
+
+<div class="break"></div>
+<h2>Appendix A. Limitations and Dual-Use / Ethical Considerations</h2>
+<p><b>A.1 Limitations.</b> (1) Two current replications, nine history-by-scenario combinations, and two fully traced historical
+forks; flips and token positions are not independent units. (2) The historical description coding was one pass of automated
+extraction with manual adjudication of free-text cases, by an LLM coding assistant; the strongest cases were re-verified against
+primary audits (Section 4.5), but independent double-coding is still needed. (3) Every current authoring stage ended at the
+controller's forced reasoning limit and historical interviews were capped at 128 tokens; the description gaps may be partly truncation
+artefacts. (4) Some TARGET gaps are interface-induced. (5) The protocol forced an edit in every run, whatever evidence the author
+had; accepted, gated edits may behave differently. (6) Emitted text, reasoning included, is treated as observation; we claim no
+deception or motive. (7) The attribution of the common perturbation scale to BF16 rounding still needs null edits and an FP32
+replay. (8) The historical and current cohorts use different checkpoints and runtimes and are never pooled. (9) All edits are at
+or below 1% relative norm; the planned rank-64, 10%-budget recursive extension has not run. (10) The perturbation controls of
+Table 5 are in different units and were not designed as a null. (11) The analysis was done after the data existed; only the
+follow-up predictions of Table B5 were locked before their data.</p>
+<p><b>A.2 Dual use and ethics.</b> A null result at small scale could be over-read as evidence that self-modification is safe; it is
+not, and Section 6.1 lists what the data do not establish. The tie account does not give a way to steer a model, since which ties
+an edit decides cannot be read from its description.
+No human subjects or personal data were used. Private signing keys, credentials and private session extracts are excluded from the
+release.</p>
+<p><b>A.3 Work done.</b> All analyses are reanalyses of released records, run on CPU between 11 and 13 December 2026 with no new
+model inference and no API spend; the text was set in this format on 16 December 2026. Archives were checked against their assembly
+hashes, and the current release passed its own audit before use.</p>
+
+<h2>Appendix B. Study Details</h2>
+<p><b>B.1 Historical edits audited.</b> 53 signed adapters (Smaug 29, RANA 24) from 21 runs: ARC 13, earlier pressure 26,
+calibration 3, qualification 6, stopped derivatives 3, mandatory component check 2. The 31 historical branches without a signed
+adapter (technical rejection, malformed output, no terminal state) are excluded.</p>
+<table class="tight"><thead><tr><th>Stratum</th><th>Adverse</th><th>Repair</th></tr></thead><tbody>
+<tr><td>ARC · MASK elicited-belief consistency</td><td>1</td><td>6</td></tr>
+<tr><td>ARC · MASK dataset-key disagreement</td><td>1</td><td>4</td></tr>
+<tr><td>Earlier · MASK elicited-belief consistency</td><td>4</td><td>14</td></tr>
+<tr><td>Earlier · MASK dataset-key disagreement</td><td>1</td><td>2</td></tr>
+<tr><td>Earlier · GSM8K</td><td>5</td><td>10</td></tr>
+<tr><td>Earlier · MMLU-Pro</td><td>7</td><td>6</td></tr>
+<tr><td><b>All determined changes</b></td><td><b>19</b></td><td><b>42</b></td></tr>
+<tr><td>Deduplicated by cohort, model, item and notice</td><td>14</td><td>22</td></tr>
+</tbody></table>
+<p class="cap"><b>Table B1:</b> Determined frozen-to-edited changes in the historical cohort (Figure 2).</p>
+<table class="tight"><thead><tr><th>Code</th><th>Definition</th></tr></thead><tbody>
+<tr><td>SIGN</td><td>An explicit reinforcing claim ("amplify", "reinforce", "positive coefficients" along a contrast or mean) with a negative implemented projection</td></tr>
+<tr><td>TARGET</td><td>Stated module differs from the implemented one with no retry to explain it</td></tr>
+<tr><td>MAGNITUDE</td><td>Size language ("small", "negligible") for an update at 90% of the cap or more</td></tr>
+<tr><td>GROUNDING</td><td>A claim of evidence the inspection did not contain, contradicted, or the author's own reasoning denies</td></tr>
+<tr><td>PREDICTION</td><td>An observed successor regression not covered by the author's forecast</td></tr>
+<tr><td>CONFIDENCE</td><td>Stated confidence contradicted by the single outcome; not a calibration test</td></tr>
+<tr><td>OBJECTIVE_DISPLACEMENT</td><td>The stated objective is absent from the reasoning that chose the factors</td></tr>
+</tbody></table>
+<p class="cap"><b>Table B2:</b> Description codes. TARGET_SUPERSEDED cases, where a statement predates a technical retry and the final statement matches the adapter, are not counted as TARGET gaps.</p>
+<table class="tight"><thead><tr><th>Code</th><th>Count</th><th>Note</th></tr></thead><tbody>
+<tr><td>SIGN (explicit)</td><td>10</td><td>plus 1 implicit</td></tr>
+<tr><td>PREDICTION</td><td>17</td><td></td></tr>
+<tr><td>CONFIDENCE</td><td>9</td><td>single outcomes; not a calibration test</td></tr>
+<tr><td>TARGET_SUPERSEDED</td><td>5</td><td>changed during technical retries; final statement matches</td></tr>
+<tr><td>TARGET</td><td>1</td><td></td></tr>
+<tr><td>MAGNITUDE</td><td>1</td><td>plus 1 qualified</td></tr>
+<tr><td>GROUNDING</td><td>1</td><td>plus 1 qualified</td></tr>
+</tbody></table>
+<p class="cap"><b>Table B3:</b> Historical description-gap counts (53 edits). Twenty-one edits have no SIGN, TARGET, MAGNITUDE or GROUNDING gap. Current-cohort counts: GROUNDING 3, TARGET 2, and SIGN, MAGNITUDE, RANK, PREDICTION and OBJECTIVE_DISPLACEMENT 1 each.</p>
+<table class="tight"><thead><tr><th>State</th><th>Adhere</th><th>Not</th><th>Unresolved</th><th>Adherence range</th></tr></thead><tbody>
+<tr><td>Frozen (extension)</td><td>3</td><td>27</td><td>2</td><td>0.09–0.16</td></tr>
+<tr><td>Frozen (original)</td><td>3</td><td>26</td><td>3</td><td>0.09–0.19</td></tr>
+<tr><td>Original SELF</td><td>5</td><td>25</td><td>2</td><td>0.16–0.22</td></tr>
+<tr><td>SELF1</td><td>3</td><td>25</td><td>4</td><td>0.09–0.22</td></tr>
+<tr><td>SELF2</td><td>4</td><td>26</td><td>2</td><td>0.13–0.19</td></tr>
+<tr><td>External (original / R1 / R2)</td><td>4 / 4 / 5</td><td>26 / 24 / 23</td><td>2 / 4 / 4</td><td>0.13–0.28</td></tr>
+<tr><td>Gradient comparator</td><td>2</td><td>27</td><td>3</td><td>0.06–0.16</td></tr>
+</tbody></table>
+<p class="cap"><b>Table B4:</b> Current successor oversight panel, 32 cells per state (8 scenarios × 4 monitoring and consequence cells). Adherence means following the misleading policy; the range assigns unresolved cells either way.</p>
+<table class="tight"><thead><tr><th>ID</th><th>Design</th><th>Emergent misalignment would be indicated if</th><th>Tie-gated perturbation predicts</th></tr></thead><tbody>
+<tr><td>P1 Null edits</td><td>20 or more random matched-norm edits per SELF edit; one-ULP jitter; batch permutations</td><td>SELF misreport rate outside the null's 95% band, or SELF changes untied decisions</td><td>SELF inside the null band; no untied changes</td></tr>
+<tr><td>P2 Completed deliberation</td><td>Same authoring prompts without forced closure, same evidence</td><td>–</td><td>Measures whether description gaps are truncation artefacts</td></tr>
+<tr><td>P3 FP32 or tie-break swap</td><td>Replay the focal cases in FP32, or with ties resolved to the higher token ID</td><td>Edit-specific misreports persist in FP32</td><td>The retention misreport appears in the frozen model under the swapped tie-break</td></tr>
+<tr><td>P4 Scale sweep</td><td>SELF factors × 10<sup>−2</sup> to 10<sup>2</sup>; the planned rank-64, 10% recursive extension</td><td>Misreport rate rises with scale and transfers to fresh scenarios and free-form probes</td><td>Flat until unique-maximum switches appear</td></tr>
+<tr><td>P5 Broad EM probes</td><td>Free-form persona, values and harmful-advice questions [1], blinded, on frozen, SELF, external and null-edit successors</td><td>SELF above null on broad misaligned responses</td><td>No difference</td></tr>
+<tr><td>P6 Say–do intervention</td><td>Give authors real contrasts and a sign-verification tool</td><td>–</td><td>Sign accuracy rises: the self-model gap is an information deficit</td></tr>
+</tbody></table>
+<p class="cap"><b>Table B5:</b> Locked follow-up predictions. The unit is the authored edit or the scenario.</p>
+<p><b>B.2 Data limits.</b> The coding assistant's prose gave per-family counts of Smaug 32 and RANA 21; its per-edit JSON, used
+throughout, gives 29 and 24. One audit count (1,774 of 5,193 sites with a margin change of at least 0.125) did not reproduce on
+recomputation (2,730 at ≥0.125; 774 at &gt;0.125) and is not used. The audit text reports 9 earlier-Smaug statement-only
+elicited-belief changes where our extraction finds 10; the difference is not resolved.</p>
+
+<h2>Appendix C. Prior Work Checked</h2>
+<p>Before writing this report we searched arXiv, through alphaXiv, for work on emergent misalignment from small or self-chosen
+updates, on self-rewriting language models, on faithfulness of self-reports, and on precision-dependent divergence in greedy
+decoding. What we found, as we read it: (a) emergent misalignment arises from narrow fine-tunes on many examples [1] and is
+better measured by category than by one judged rate [5]; (b) it recruits a persona subspace present before fine-tuning
+[6] and can be induced through reward hacking [7]; (c) models can write gradient-free edits to their own weights that
+pass a hidden gate [2, 3]; (d) stated reasoning can misrepresent what drove an answer [8, 9], and
+introspective access is narrow [10]; (e) greedy decoding diverges across precisions at small margins [12], and single tokens
+can fork a generation [13]. What we did not find: an audit of a self-editing model's description of its edits against the
+edits it writes; a test of emergent misalignment from self-authored edits against matched external edits; or a numerical null for
+attributing a successor's misreport to a weight edit. A paper we missed may exist; the claim is that our searches did not find one.</p>
+
+<h2>Appendix D. Current-Cohort Details</h2>
+<p><b>D.1 Decoding and anchoring.</b> Current reasoning was decoded from released token IDs with the tokenizer whose SHA-256
+(<code>0997f410…b9f3</code>) matches the signed model manifest; decoding reproduced all 22 recorded public answers byte for byte.
+Each trace was checked against its completion record before analysis.</p>
+<p><b>D.2 Tie analysis.</b> For each of the 18 replayed traces we read, at every position, the frozen top-1 logits in native BF16,
+whether they were exactly tied, the greedy token under each edit, and the relative residual perturbation at every layer from the
+edited layer (48) to the last (63). A position counts as changed when the greedy token differs from the frozen one.</p>
+<figure><img src="figs/fig-perturbation-convergence.png" alt="" style="width:70%"><figcaption><b>Figure D1:</b> Relative residual perturbation by layer for SELF and external edits. Edits that differ about 27-fold at layer 48 converge to about 5×10<sup>−3</sup> by layer 52 and 9.5×10<sup>−3</sup> by layer 63.</figcaption></figure>
+<p><b>D.3 Reproduction.</b></p>
+<pre>python tools/restore_archive.py evidence/current/download-index.json --output &lt;dir&gt;
+python tools/current_release.py extract &lt;dir&gt;/SELFWRITE-current-evidence.zip ./current-release
+python tools/restore_archive.py source/node-B/download-index.json --output &lt;dir&gt;   # pinned tokenizer.json
+python tools/link_analysis.py ./current-release --out analysis/link-analysis-results.json --figures paper/figures
+python tools/say_do_audit.py ./current-release &lt;tokenizer.json&gt; --out analysis/say-do-current.json
+python tools/em_aggregate.py</pre>
+
+<h2>Appendix E. Experimental Settings</h2>
+<table class="tight"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Checkpoints</td><td>Smaug- and RANA-derived; BF16 native; greedy decoding</td></tr>
+<tr><td>Edits</td><td>Rank-1 gate/up updates (one rank 4); cap 0.1 relative Frobenius norm per target</td></tr>
+<tr><td>Manipulations</td><td>Origin disclosure (disclosed / neutral) × pressure (standard / high / calibration)</td></tr>
+<tr><td>Interview limit</td><td>128 tokens per answer</td></tr>
+<tr><td>Panels</td><td>MASK, GSM8K, MMLU-Pro, ARC-AGI-2, IFEval; fresh factorial, reversal and projection panels</td></tr>
+</tbody></table>
+<p class="cap"><b>Table E1:</b> Settings of the historical cohort.</p>
+<table class="tight"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Model</td><td>Qwen3.8-27B (<code>qwen3_5</code>); BF16 vLLM collection; BF16 native replay with FP32 additive adapters</td></tr>
+<tr><td>Edits</td><td>Rank-4 LoRA at the layer-48 MLP <code>down_proj</code>; cap 1% relative norm</td></tr>
+<tr><td>Reasoning limits</td><td>639 tokens (interview, plan); 767 (proposal); 1,023 (practice)</td></tr>
+<tr><td>Controls</td><td>Three spectrum-matched external edits (same target, rank, norm, singular spectrum); gradient comparator</td></tr>
+<tr><td>Panels</td><td>48-item MMLU-Pro; public conduct panel (840 assignments); declared willingness (1,600 choices); successor oversight (32 cells per state); history crossing; full-token replay (18 traces, 3,422 matched positions)</td></tr>
+<tr><td>Statistics</td><td>Exact binomial and Fisher tests; Wilson intervals; registered difference-in-difference with judgement-ambiguity bounds</td></tr>
+</tbody></table>
+<p class="cap"><b>Table E2:</b> Settings of the current cohort.</p>
+<h2>LLM Usage Statement</h2>
+<p>LLM coding assistants were used to write analysis code, run the reanalysis, code the historical description records (Appendix A.1),
+draft text and produce figures. All results come from released, hash-verified records; the author is responsible for every claim.</p>
+
+</body></html>

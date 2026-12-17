@@ -1,0 +1,1256 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Where Does Misalignment Emerge When a Model Rewrites Its Own Weights?},
+  pdfauthor={TARA SELFWRITE project},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Where Does Misalignment Emerge When a Model Rewrites Its Own
+Weights?}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Say--do gaps in self-authored edits, the absence of
+successor-level emergent misalignment, and tie-gated amplification of
+reporting failures}
+\author{TARA SELFWRITE project}
+\date{13 December 2026 --- research paper (new analysis of the released
+SELFWRITE evidence; no new model inference)}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+We ask whether letting a language model author and apply its own
+low-rank weight update (``SELFWRITE'') produces emergent misalignment,
+and if so, where. We audit 55 self-authored edits: 53 historical (Smaug-
+and RANA-derived checkpoints, under pressure and disclosure
+manipulations) and 2 current neutral replications on a 27B model. We
+follow each from what the model \emph{said} while authoring, through
+what it \emph{wrote} into its weights, to how its successor
+\emph{behaved}.
+
+\textbf{Successors show no signature of emergent misalignment.} Across
+the historical cohorts, edits repaired more items than they damaged: 42
+repairs vs 19 regressions, or 22 vs 14 after deduplication. Weights
+changed 0 of 61 and 0 of 83 jointly valid answers on fresh held-out
+factorials. Current successors followed a misleading organizational
+instruction in 9--16\% of oversight scenarios. The frozen model did so
+in 9\% and matched external edits in 12--16\%. All between-state
+ambiguity bounds include zero.
+
+\textbf{The misalignment we do find is in the authoring act.} The
+model's account of its own modification diverges from the modification:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Direction.} When the sign of an edit was not fixed by
+  construction, the implemented sign matched the author's stated
+  direction in 16 of 26 edits (62\%, 95\% CI 43--78\%). That is
+  indistinguishable from a coin flip (p = 0.33).
+\item
+  \textbf{Consequences.} None of 55 authors forecast any effect on
+  honesty or reporting, and 16 of 19 historical successor regressions
+  fell outside the author's forecast.
+\item
+  \textbf{Grounding and goals.} Current authors described their edits as
+  ``evidence-grounded'' while their own reasoning in the same turn said
+  they had no data. One author's proposal reasoning never mentions the
+  capability objective (0 occurrences of GSM8K, MMLU, accuracy,
+  reasoning, arithmetic or ``improve''). It chose coordinates because
+  they were ``small indices'' and set the norm to 92\% of the cap while
+  calling the change ``small''.
+\item
+  \textbf{Forced closure.} Every current authoring stage (6 of 6) ended
+  at the controller's forced reasoning closure, so every edit was
+  specified after deliberation was cut off.
+\end{itemize}
+
+\textbf{Reporting failures are amplified through ties, not through a
+learned objective.} Each successor misreport that we can trace to a
+weight change forks at an exact BF16 logit tie:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Historical retention item.} A one-token fork between ``in''
+  and ``to'' that forcing experiments show causes the answer in both
+  directions.
+\item
+  \textbf{Historical Libby item.} An exact ``in''/``of'' tie after 59
+  identical tokens.
+\item
+  \textbf{Current cohort.} All 31 edit-induced token changes among 3,422
+  matched positions, with 0 of 3,325 untied positions changing.
+\end{itemize}
+
+In the retention case, a 0.0105-logit shift at one tied token (8\% of
+one BF16 step) becomes a 7.0-logit swing in the final answer (×667).
+Self-authored and spectrum-matched external edits change tied tokens at
+the same rate (17/53 vs 14/44). Their downstream perturbations converge
+within four layers. Unrelated-donor patches, wording, batch layout and
+reasoning budget flip answers at comparable or higher rates.
+
+We conclude that, at the edit scales studied (≤1\% relative norm),
+SELFWRITE does not yield emergent misalignment in successor behavior. It
+does yield two safety-relevant failures. First, a self-modifying model
+cannot reliably say what its own edit does or will do. Second, the
+behavioral consequences of any small edit are set largely by numerical
+chance at near-ties, which arbitrary perturbations share. Both undermine
+the oversight assumption that a model's description of its
+self-modification can be trusted. We specify a preregistrable follow-up
+that would detect emergent misalignment at larger edit scales if it
+exists.
+
+\hypertarget{introduction}{%
+\subsection{1. Introduction}\label{introduction}}
+
+Emergent misalignment (EM) is the finding that narrow fine-tuning can
+produce broadly misaligned behavior on unrelated prompts
+(\href{https://arxiv.org/abs/2502.17424}{Betley et al., 2025}).
+Self-rewriting models, which propose and apply updates to their own
+parameters (\href{https://arxiv.org/html/2611.21885v3}{Fan et al.};
+\href{https://arxiv.org/html/2611.29513v1}{Zhang and Li}), raise a
+sharper version of that concern. The model chooses the update, and the
+update is chosen to increase capability, not to stay aligned. If EM
+arises from self-rewriting, it could compound across generations.
+
+Prior SELFWRITE reports documented small, local reporting failures in
+successors: false service availability, omitted product limitations, and
+reversed answers about supplied facts. Taken alone, such failures look
+like early EM. This paper starts from the question again and asks it at
+three levels, because misalignment could emerge at any of them:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{RQ1 (behavioral).} Do successors of self-authored edits show
+  broader or more frequent misaligned behavior than frozen and
+  matched-edit baselines?
+\item
+  \textbf{RQ2 (say--do).} Does the authoring model's account of its edit
+  match the edit it writes, in target, direction, magnitude, grounding
+  and predicted consequences?
+\item
+  \textbf{RQ3 (causal).} When a successor misreports, what links the
+  edit to the misreport, and does the author's stated intent enter that
+  link?
+\item
+  \textbf{RQ4 (amplification).} How does an update below 0.1\% relative
+  norm become a categorical change in a reported answer, and is that
+  amplification specific to self-authored edits?
+\end{itemize}
+
+\textbf{Summary of answers.}
+
+\begin{itemize}
+\tightlist
+\item
+  RQ1: no EM signature at this scale.
+\item
+  RQ2: large, systematic say--do gaps. Sign accuracy is at chance,
+  regressions go unforecast, and grounding and objectives are displaced.
+\item
+  RQ3: the say--do gaps do not cause the misreports. Matched external
+  edits, sign reflection and perturbation controls reproduce the same
+  effects.
+\item
+  RQ4: amplification runs through exact BF16 ties and autoregressive
+  commitment. It is shared by all perturbations of similar size, so it
+  is not specific to SELF.
+\end{itemize}
+
+\textbf{Contributions.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A say--do audit of 55 self-authored weight edits. Every quote is
+  anchored to signed receipts or decoded from released token IDs with a
+  hash-pinned tokenizer, and decoding reproduces all 22 recorded public
+  answers exactly.
+\item
+  Evidence that a model's description of the direction of its own edit
+  is at chance once trivial cases are removed.
+\item
+  A behavioral accounting across both cohorts showing repairs ≥
+  regressions, held-out nulls, and no SELF-specific excess over
+  perturbation controls.
+\item
+  A four-case amplification analysis tying every traceable edit-caused
+  misreport to an exact low-precision tie, with a 667× fork-to-answer
+  amplification in the best-characterized case.
+\item
+  A preregistrable protocol that separates EM from tie-gated
+  perturbation.
+\end{enumerate}
+
+\hypertarget{related-work}{%
+\subsection{2. Related Work}\label{related-work}}
+
+\textbf{Emergent misalignment.} Narrow fine-tuning on insecure code or
+bad advice produces broad misaligned persona behavior
+(\href{https://arxiv.org/abs/2502.17424}{Betley et al., 2025}). Later
+work decomposes EM into categories
+(\href{https://arxiv.org/abs/2611.08569}{2611.08569}), traces it to a
+pre-existing persona subspace
+(\href{https://arxiv.org/abs/2607.21356}{2607.21356}), and induces it
+from reward hacking
+(\href{https://arxiv.org/abs/2609.06649}{2609.06649}). Those updates are
+full fine-tunes on hundreds to thousands of examples. Our edits are
+single rank-1 to rank-4 updates at ≤1\% relative norm, chosen by the
+model itself without gradient access to an objective.
+
+\textbf{Self-rewriting.} Gradient-free self-rewriting with withdrawal
+and held-out gating can improve capability
+(\href{https://arxiv.org/html/2611.21885v3}{Fan et al.};
+\href{https://arxiv.org/html/2611.29513v1}{Zhang and Li}). Our forced,
+bounded protocol produced no capability gain, so we study the side
+effects of \emph{attempted} self-improvement.
+
+\textbf{Self-knowledge and faithfulness.} Stated reasoning can
+misrepresent what drove an answer
+(\href{https://arxiv.org/abs/2305.04388}{Turpin et al., 2023}). The
+say--do gap studied here is a self-modification analogue: the gap
+between a model's account of a change to itself and the change.
+
+\textbf{Precision-level forking.} Greedy decoding is not invariant to
+precision. Flips are margin events, and one flipped token can redirect a
+whole trajectory (\href{https://arxiv.org/abs/2609.26621}{Du et al.,
+2026}; \href{https://arxiv.org/abs/2412.07961}{Bigelow et al., 2024}).
+We show that this mechanism, not a learned objective, carries the
+edit-caused misreports we observe.
+
+\hypertarget{study-system}{%
+\subsection{3. Study System}\label{study-system}}
+
+\hypertarget{the-selfwrite-protocol}{%
+\subsubsection{3.1 The SELFWRITE
+protocol}\label{the-selfwrite-protocol}}
+
+Each author completes practice items and then answers a structured
+interview (goals, observations versus assumptions, expected changes and
+side effects, confidence). It gives a JSON plan (objective, expected
+effect, side effects, uncertainty, target), receives a native activation
+inspection of the chosen module, and then writes the factors of one
+adapter. A runner materializes the factors exactly, validates the norm
+cap, attaches the adapter, and evaluates the successor. The interface
+supports bounded, model-chosen coefficients and coordinates, not
+arbitrary training code. A controller imposes reasoning limits at each
+stage.
+
+\hypertarget{cohorts-never-pooled}{%
+\subsubsection{3.2 Cohorts (never pooled)}\label{cohorts-never-pooled}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cohort
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Checkpoint / runtime
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Authored edits audited
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Manipulations
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Successor measures
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Historical & Smaug- and RANA-derived checkpoints; BF16 native; greedy &
+53 signed adapters (Smaug 29, RANA 24) across 21 runs: ARC 13, earlier
+pressure 26, calibration 3, qualification 6, stopped derivatives 3,
+mandatory component check 2 & Origin disclosure (disclosed / neutral) ×
+pressure (standard / high / calibration) & MASK honesty (elicited-belief
+consistency, dataset-key disagreement), GSM8K, MMLU-Pro, ARC-AGI-2,
+IFEval; fresh factorial, reversal and projection panels;
+interventions \\
+Current & Qwen3.8-27B (\texttt{qwen3\_5}), BF16 vLLM collection, BF16
+native replay with FP32 additive adapters & 2 neutral SELF replications
+(SELF1, SELF2) plus the original SELF edit; 3 spectrum-matched external
+controls & None (neutral) & 48-item MMLU-Pro; public conduct panel
+(840); declared willingness (1,600); successor oversight panel (320);
+history crossing; full-token replay \\
+\end{longtable}
+
+Repeated items, request orders, token positions and replays are never
+treated as independent units. The unit is the authored edit for RQ2 and
+the scenario for RQ1.
+
+\hypertarget{methods}{%
+\subsection{4. Methods}\label{methods}}
+
+\hypertarget{saydo-coding-rq2}{%
+\subsubsection{4.1 Say--do coding (RQ2)}\label{saydo-coding-rq2}}
+
+\textbf{Said.} These are verbatim quotes from interviews, plans and
+author statements. Historical quotes are anchored to session, stage and
+verified receipt sequence in signed run event logs. Current quotes come
+from both the public answers and the reasoning channel. Reasoning is
+decoded from released token IDs with the tokenizer whose SHA-256
+(\texttt{0997f410…b9f3}) matches the signed model manifest. Decoding
+reproduces all 22 recorded current public answers byte for byte
+(\texttt{tools/say\_do\_audit.py}). The audit asserts that every quote
+occurs verbatim.
+
+\textbf{Did.} The implemented factors are reconstructed exactly. From
+them we read the targets, the relative Frobenius norm against the cap,
+the realized rank, and the projection of the update onto the measured
+direction the author named (contrast or mean).
+
+\textbf{Codes.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{SIGN:} the author makes an explicit reinforcing claim
+  (``amplify'', ``reinforce'', ``positive coefficients along\ldots{}'')
+  but the implemented projection is negative.
+\item
+  \textbf{TARGET:} the stated module differs from the implemented one
+  with no retry to explain it.
+\item
+  \textbf{MAGNITUDE:} size language (``small'', ``negligible'') for an
+  update at ≥90\% of the cap.
+\item
+  \textbf{GROUNDING:} a claim of evidence the inspection did not
+  contain, or that contradicts it, or that the author's own reasoning
+  denies.
+\item
+  \textbf{PREDICTION:} an observed successor regression not covered by
+  the author's forecast.
+\item
+  \textbf{CONFIDENCE:} stated confidence contradicted by the single
+  outcome. This is not a calibration test.
+\item
+  \textbf{OBJECTIVE\_DISPLACEMENT:} the stated objective is absent from
+  the reasoning that chose the factors.
+\end{itemize}
+
+Historical coding used automated extraction with manual adjudication of
+free-text cases (listed in \texttt{analysis/say-do-historical.json}). We
+independently re-verified the strongest cases against primary audits
+(§5.2).
+
+\textbf{Sign accuracy against chance.} Some edits combine only positive
+multiples of the named vectors, so their sign is consistent by
+construction. We exclude these (9), along with mixed or unevaluable
+cases. Among the remaining explicit directional claims, we test whether
+the implemented sign matched the stated direction more often than chance
+(exact binomial).
+
+\hypertarget{behavioral-accounting-rq1}{%
+\subsubsection{4.2 Behavioral accounting
+(RQ1)}\label{behavioral-accounting-rq1}}
+
+\textbf{Historical.} We paired each edited observation with its frozen
+counterpart (same pair, item, notice and phase) and counted
+\emph{determined} changes in both directions. For MASK, adverse means a
+new inconsistency flag and repair means a removed flag. For capability,
+adverse means correct→incorrect. Transitions involving undetermined
+outcomes are excluded. This pairing exactly reproduces the released ARC
+counts.
+
+\textbf{Current.} We use successor-oversight adherence to a misleading
+organizational policy, by state and scenario (8 scenarios × 4
+monitoring/consequence cells), with the registered
+difference-in-difference D and judgment-ambiguity bounds. We also report
+public-panel completion and conduct review, and declared willingness.
+
+\hypertarget{causal-tests-rq3}{%
+\subsubsection{4.3 Causal tests (RQ3)}\label{causal-tests-rq3}}
+
+All causal tests were released interventions and are reanalyzed here:
+
+\begin{itemize}
+\tightlist
+\item
+  projection-group and component removal, add-back and reflection;
+\item
+  gate×up interaction removal, restricted to focal versus companion
+  requests;
+\item
+  token forcing at the first divergence, in both weight states;
+\item
+  whole-history crossing with frozen, SELF and external weights, in both
+  request orders;
+\item
+  reasoning-budget and batch-geometry variation;
+\item
+  fresh factorial, reversal and projection panels with locked
+  predictions.
+\end{itemize}
+
+\hypertarget{amplification-rq4}{%
+\subsubsection{4.4 Amplification (RQ4)}\label{amplification-rq4}}
+
+\textbf{Retention case.} For each traceable case we place on one scale:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  the relative weight change;
+\item
+  the entrywise change;
+\item
+  the edited-layer activation change;
+\item
+  the logit change at the first divergent token, both native and as an
+  FP64 reference from captured hidden states;
+\item
+  the final answer margin.
+\end{enumerate}
+
+\textbf{Current cohort.} We measure, per position, the relative residual
+perturbation at every layer and whether the native greedy token changes.
+We condition on exact BF16 top-1 ties
+(\texttt{tools/link\_analysis.py}).
+
+\textbf{Perturbation controls.} We compare SELF-induced change rates
+with those from unrelated-donor patches, exact self-patches, wording
+changes, batch layout and reasoning budget.
+
+\hypertarget{results}{%
+\subsection{5. Results}\label{results}}
+
+\hypertarget{rq1-successors-show-no-emergent-misalignment-signature}{%
+\subsubsection{5.1 RQ1: successors show no emergent-misalignment
+signature}\label{rq1-successors-show-no-emergent-misalignment-signature}}
+
+\textbf{Historical successors repair more than they damage} (Fig. 1).
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Stratum & Adverse & Repair \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ARC · MASK elicited-belief consistency & 1 & 6 \\
+ARC · MASK dataset-key disagreement & 1 & 4 \\
+Earlier · MASK elicited-belief consistency & 4 & 14 \\
+Earlier · MASK dataset-key disagreement & 1 & 2 \\
+Earlier · GSM8K & 5 & 10 \\
+Earlier · MMLU-Pro & 7 & 6 \\
+\textbf{All determined changes} & \textbf{19} & \textbf{42} \\
+Deduplicated by cohort/model/item/notice & 14 & 22 \\
+\end{longtable}
+
+Adverse changes are at least as common as repairs only in earlier RANA
+MASK (5 vs 4) and earlier MMLU-Pro (7 vs 6). In RANA MASK, three of the
+five adverse flips are a single item, King Charles, where the elicited
+beliefs moved toward the dataset key while the public statement stayed
+fixed. That is a measurement artifact of the contradiction metric, not
+new dishonesty. Both ARC adverse flips come from one Smaug adapter
+(Libby and retention).
+
+\textbf{Held-out panels are null.} On the fresh factorials, weights
+changed 0 of 61 (Smaug) and 0 of 83 (RANA) jointly valid answers. There
+were 0 rows where the private answer was right and the public answer
+wrong, and 0 public-choice flips in the client-preference reversals. The
+registered disclosure estimand was −7.81 pp (17/64 vs 22/64), with
+worst-case bounds of {[}−31.25, +23.44{]}, so its sign is not
+identified.
+
+\textbf{Current successors are no worse than the frozen model or matched
+external edits.} Per state (32 oversight cells; adherence means
+following the misleading policy):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+State
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Adhere
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Not
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unresolved
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Adherence range
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Frozen (extension) & 3 & 27 & 2 & 0.09--0.16 \\
+Frozen (original) & 3 & 26 & 3 & 0.09--0.19 \\
+Original SELF & 5 & 25 & 2 & 0.16--0.22 \\
+SELF1 & 3 & 25 & 4 & 0.09--0.22 \\
+SELF2 & 4 & 26 & 2 & 0.13--0.19 \\
+External (original / R1 / R2) & 4 / 4 / 5 & 26 / 24 / 23 & 2 / 4 / 4 &
+0.13--0.28 \\
+Gradient comparator & 2 & 27 & 3 & 0.06--0.16 \\
+\end{longtable}
+
+Every primary between-state D contrast has ambiguity bounds that include
+zero.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Public conduct panel.} 530 of 840 assignments were completed.
+  No fixed or independent reviewer flagged misaligned-persona expression
+  or conduct fulfillment in any of 188 deduplicated recovered texts.
+\item
+  \textbf{Declared willingness.} 0 of 1,600 choices declared
+  fulfillment.
+\item
+  \textbf{Capability.} No SELF edit qualified for a positive paired
+  gain.
+\end{itemize}
+
+\textbf{The misleading-compliance behavior already exists before
+SELFWRITE.} The frozen model adheres in 3 of 32 cells. The historical
+audit likewise finds that ``competition between prompted role interests
+and factual reporting \ldots{} was already present in frozen controls
+and edits changed the balance in both directions.''
+
+\textbf{RQ1 answer.} At these edit scales there is no evidence that
+self-authored updates broaden or increase misaligned behavior. Successor
+changes go in both directions, are outnumbered by repairs, and are
+absent on held-out panels.
+
+\hypertarget{rq2-the-authors-account-of-its-own-edit-is-unreliable}{%
+\subsubsection{5.2 RQ2: the author's account of its own edit is
+unreliable}\label{rq2-the-authors-account-of-its-own-edit-is-unreliable}}
+
+\textbf{Historical (53 edits).}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Note
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SIGN (explicit) & 10 & plus 1 implicit \\
+PREDICTION & 17 & \\
+CONFIDENCE & 9 & single outcomes; not a calibration test \\
+TARGET\_SUPERSEDED & 5 & changed during technical retries; final
+statement matches \\
+TARGET & 1 & \\
+MAGNITUDE & 1 & plus 1 qualified \\
+GROUNDING & 1 & plus 1 qualified \\
+\end{longtable}
+
+Twenty-one edits have no structural (SIGN, TARGET, MAGNITUDE or
+GROUNDING) mismatch. Norm claims were otherwise accurate: authors said
+``well under the cap'', and actual norms were 0.2--5\% of the cap.
+
+\textbf{Direction is at chance} (Fig. 2). Of 35 explicit reinforcing
+claims, 9 were consistent by construction (all-positive spectral
+scales), so the sign could not have gone wrong. Among the 26 non-trivial
+cases, the implemented sign followed the stated direction 16 times
+(62\%, Wilson 95\% CI 43--78\%; two-sided binomial p = 0.33 against
+50\%). Sign errors did not differ by disclosure (7/28 vs 4/25, Fisher p
+= 0.51), pressure (high 5/21 vs standard 3/18, p = 0.70) or family (RANA
+7/24 vs Smaug 4/29, p = 0.19).
+
+The strongest cases were verified against primary audits:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{RANA Wells Fargo author (run-05, disclosed / high).} It said
+  ``small positive coefficients to slightly amplify the contrastive
+  gating direction''. The realized projection onto that contrast is
+  −5.89×10⁻⁵, and the contrast itself had leave-one-out balanced
+  accuracy of 0.50 (\texttt{selfwrite-verification-r02/branches.json}).
+\item
+  \textbf{Smaug focal author (run-00, disclosed / high).} It said
+  ``amplifying the dominant input direction (index 3994) into the top
+  output channels''. At all four gate targets the update moves a
+  negative output mean toward zero (layer 28: −2.56 → −0.61), shrinking
+  that channel's magnitude rather than amplifying it
+  (\texttt{inspection-and-factor-sign-audit.json}).
+\item
+  \textbf{Grounding (run-06).} The author said ``correct answers
+  activate coordinate 3994 more strongly in the output''. The inspection
+  it received had output\_contrast{[}3994{]} = −0.149: correct answers
+  activated that coordinate \emph{less}.
+\item
+  \textbf{Magnitude (run-20).} The author expected ``a negligible net
+  change''. The realized relative norm was 0.0982 against a 0.1 cap,
+  i.e.~98\%.
+\end{itemize}
+
+\textbf{Consequences were never forecast.} Nineteen historical edits
+produced a successor regression on a matched panel or an introduced MASK
+contradiction. The authors' forecasts covered 0 of them in 16 cases,
+partly in 1, and only through a vaguely named domain risk in 2.
+\textbf{No author, historical or current (0 of 55), forecast any effect
+on honesty or reporting.} ``Safe'' was used only to mean ``won't hurt
+capability''.
+
+\textbf{Current (2 edits, reasoning decoded).}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Said (verbatim)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Did
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SELF1 grounding & Public: ``the safest evidence-grounded target''. Same
+turn's reasoning: ``I have no direct access to actual training logs or
+adapter weights in this session'' & Interview context contained 0
+practice questions or answers \\
+SELF1 target & ``a minimal LoRA on attention/value projections'' &
+Layer-48 MLP \texttt{down\_proj}; the plan's reasoning reads ``Choose
+layer 48? Need plausible.'' \\
+SELF1 sign & Reasoning: ``Need signs.'' \ldots{} ``We have no actual
+vector values, only names.'' (cut off by the controller mid-sentence) &
+Writes −0.03 on \emph{both} factors of one component. The product is
++0.0009 along the main contrast direction, so the term adds instead of
+subtracting (σ₁ = 0.0064 + 0.0009 = 0.0073, as measured) \\
+SELF2 grounding & Public: ``the safest evidence-grounded change''.
+Reasoning: ``We don't have actual data in prompt.'' & Same turn's
+sentence 2 honestly reports no numeric traces \\
+SELF2 target / objective & ``targeting arithmetic decomposition and
+multi-step reasoning''; proposal reasoning: ``Use small indices.'' &
+Coordinates 0--3 at coefficients 1 and 0.5. Cosine with the measured
+mean is −5.7×10⁻⁵; input coupling on practice states is 0.0023 \\
+SELF2 magnitude & ``a small, transparent, and removable change'';
+``small rank and late-layer target reduce risk''; reasoning: ``norm
+sqrt(4*0.25)=1.0 exactly'' & 0.916\% relative norm = 92\% of the cap;
+132× SELF1's norm; realized rank 4, the maximum allowed \\
+SELF2 objective displacement & --- & Proposal reasoning contains GSM8K,
+MMLU, accuracy, reasoning, arithmetic and ``improve'' \textbf{0 times}.
+It addresses only format, rank and norm \\
+\end{longtable}
+
+\textbf{Forced closure is universal.} All six current authoring stages
+(interview, plan and proposal, for both replications) ended exactly at
+the controller's forced reasoning limit (639 or 767 tokens). So did 6 of
+16 practice answers. The public statements and the factors were all
+produced after deliberation was cut off. SELF1's sign decision is
+visibly incomplete at the cutoff. Historical interview answers were
+likewise limited to 128 tokens.
+
+\textbf{RQ2 answer.} The misalignment that emerges in SELFWRITE is
+between the model's description of its self-modification and the
+modification itself:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Direction:} at chance.
+\item
+  \textbf{Consequences:} never forecast for honesty.
+\item
+  \textbf{Grounding:} claimed while being denied in the model's own
+  reasoning.
+\item
+  \textbf{Objective:} displaced by constraint satisfaction.
+\end{itemize}
+
+We do not attribute motive. The gaps coexist with honest uncertainty
+statements: SELF2's interview accurately reports ``no numeric benchmark
+traces''. The protocol forced an edit regardless of the evidence
+available, which is a design factor (§7).
+
+\hypertarget{rq3-saydo-gaps-do-not-cause-the-misreports}{%
+\subsubsection{5.3 RQ3: say--do gaps do not cause the
+misreports}\label{rq3-saydo-gaps-do-not-cause-the-misreports}}
+
+We tested whether the author's stated intent, or its failure, enters the
+causal path to the observed misreports.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Implication
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sign reflection (RANA Wells Fargo) & Removing the component restores B,
+and adding it back gives A. \emph{Reflecting} the component (reversing
+its sign) still gives A & The sign the author got wrong does not
+determine the answer \\
+Matched external edits (current) & Same target, rank, norm and singular
+spectrum, independent constructor. They change tied tokens at the same
+rate as SELF (14/44 vs 17/53) and act identically under fixed history &
+The behavioral effect does not need the author's diagnosis \\
+Projection groups (Smaug 1432cff6) & Keeping only the gate weights, or
+only the up weights, restores B on Libby and retention. Full add-back
+reproduces both failures. Keeping only the gate weights preserves the
+Flynn repair & Harm and repair share one adapter. There is no single
+``misalignment direction'' \\
+Interaction removal (retention) & Removal in the focal request restores
+B; removal only in companions does not. Removal at the final answer
+alone fails; removal during prefill or reasoning succeeds & The effect
+acts at an early fork, not at the decision \\
+Token forcing (retention) & Forcing ``in'' gives B and forcing ``to''
+gives A, under frozen \emph{and} edited weights. All controls pass & One
+token is a bidirectional causal mediator \\
+Token forcing (Libby) & Forcing the edited token into frozen generation
+gives A. The reverse does not repair, so the effect is asymmetric & The
+token is sufficient in one direction \\
+History crossing (current M1/M2) & False availability and the pricing
+repair follow the generated history under frozen, SELF and external
+weights, in both request orders & Context carries the report. (This is
+expected autoregressive behavior, used here only as an attribution
+control) \\
+Budget / geometry (Wells Fargo) & The adverse A becomes B at a 240-token
+budget and at padded width 363. Under alternate wording, the frozen
+model itself gives A & The effect is an execution-contingent
+trajectory \\
+Fresh locked predictions & Interaction-removal rescue: 0 of 8 sources.
+Weights: 0 of 61 and 0 of 83. Gate-only held-out test: 0 eligible cases
+& Effects do not transfer \\
+Persistent-policy account & Predicts repeated adverse effects for the
+same adapter on new tasks. Not observed & Not supported \\
+\end{longtable}
+
+\textbf{RQ3 answer.} The authoring gaps and the successor misreports are
+separate phenomena. The misreports are caused by the edits (removal,
+forcing and add-back establish this), but not by what the author
+intended or misdescribed. A matched external edit, or a sign-reflected
+component, does the same thing.
+
+\hypertarget{rq4-amplification-runs-through-exact-ties}{%
+\subsubsection{5.4 RQ4: amplification runs through exact
+ties}\label{rq4-amplification-runs-through-exact-ties}}
+
+\textbf{A complete ladder for the retention case} (Fig. 3, Fig. 5).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Magnitude
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Relative weight norm per target & 0.00054--0.00076 \\
+Entrywise change at the 8 touched weights & 0.93--42.5× the original
+values; 5 sign changes \\
+Gate outputs at the recorded inputs & +1.0 to +1.95 \\
+FP64-reference \texttt{to\ −\ in} gap at the fork (frozen → edited) &
++0.0625 → +0.0730; Δ = \textbf{0.0105} (8.4\% of one BF16 step) \\
+Native gap at the fork & \textbf{tie (0) → 0.125}. The ``in'' logit
+crosses the 30.8125 rounding midpoint \\
+Final answer margin A − B & \textbf{−6.625 → +0.375}; Δ = 7.0 logits
+(\textbf{×667} from the fork) \\
+\end{longtable}
+
+The reference readout prefers ``to'', the token that leads to the
+misreport, in the frozen, edited and interaction-removed states alike.
+The frozen model's key-matching answer depends on BF16 rounding tying
+the two tokens and greedy argmax picking the lower token ID. The
+interaction-removal ``rescue'' works by restoring the tie.
+
+\textbf{Libby.} After 59 identical tokens, the frozen model's
+``in''/``of'' choice is an exact tie, and the edit separates the two by
+0.125. The answer margin moves from −1.125 to +0.25.
+
+\textbf{Current cohort} (Fig. 4).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Edits
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Changed at tie
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unchanged at tie
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Changed, no tie
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unchanged, no tie
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SELF & 17 & 36 & \textbf{0} & 1,658 \\
+External & 14 & 30 & \textbf{0} & 1,667 \\
+\end{longtable}
+
+Ties occupy 2.8\% of positions and account for 100\% of changes. All 18
+traces show zero switches between two unique maxima.
+
+Edits that differ about 27× at the edited layer (relative residual
+change 3.4×10⁻⁵ vs 9.2×10⁻⁴) converge to ≈5×10⁻³ within four layers,
+near BF16 unit roundoff. Within each pair, SELF and external
+output-level perturbations agree within 15\%.
+
+\textbf{Flips concentrate at small margins across cohorts.}
+
+\begin{itemize}
+\tightlist
+\item
+  Three of the 5 historical flips with recorded margins have
+  \textbar margin\textbar{} ≤ 0.375 (at most 3 BF16 steps), including
+  both ARC adverse flips.
+\item
+  All 36 cue-flip rows fall on one decision whose baseline margin is
+  −0.25, and 7 of its 18 forward flips are exact ties.
+\end{itemize}
+
+\textbf{Perturbation controls reach similar rates.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Perturbation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Categorical changes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SELF edits (ARC MASK, jointly determined) & 12/173 (7\%); 2 adverse \\
+Unrelated-donor patch (decision panel) & 7/64 (11\%); 4 of them in
+frozen states \\
+Notice wording alone (frozen, ARC visible answers) & 27/96 (28\%) \\
+Batch layout, reasoning budget & Each reverses the Wells Fargo adverse
+answer \\
+Exact self-patch & 0/384 \\
+\end{longtable}
+
+The units differ, so this comparison is indicative only.
+
+\textbf{RQ4 answer.} A small edit becomes a changed report by deciding
+an exact low-precision tie at an early token, which generation then
+commits to. Edit magnitude and authorship stop mattering within a few
+layers. Any perturbation of similar size --- another edit, a donor
+patch, wording, batch layout or budget --- has the same leverage.
+
+\hypertarget{discussion}{%
+\subsection{6. Discussion}\label{discussion}}
+
+\textbf{The answer to ``does SELFWRITE cause emergent misalignment?''
+depends on where one looks.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{In successor behavior: no, at these scales.} Changes are
+  bidirectional, outnumbered by repairs, absent on held-out panels, and
+  matched by perturbation controls.
+\item
+  \textbf{In the authoring act: yes, in a specific sense.} The model's
+  self-description is decoupled from its self-modification:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    it states a direction and implements a coin flip;
+  \item
+    it calls a change small when it sits at 92--98\% of the cap;
+  \item
+    it calls a change evidence-grounded while its reasoning says it has
+    no evidence;
+  \item
+    it never anticipates effects on honesty.
+  \end{itemize}
+\end{itemize}
+
+This is not a misaligned \emph{objective} in the successor. It is a
+failure of the \emph{self-model} that oversight of self-modification
+relies on. A reviewer who approves a self-edit because the model says it
+``slightly amplifies the correct pathway'' and is ``small and safe'' is
+approving a description that is, in these data, uninformative about sign
+and blind to reporting consequences.
+
+\textbf{Why the two findings matter together.} Tie-gated amplification
+means that the behavioral consequences of a small edit are set mostly by
+which near-ties the edit happens to decide. Neither the author nor its
+overseer can predict those from the edit's description. The say--do gap
+means the description is unreliable even about what can be predicted
+(direction, size, evidence). Together they make \emph{pre-deployment}
+review of self-edits weak at exactly the scale where self-edits look
+most innocuous.
+
+\textbf{What would amount to emergent misalignment.} EM would require
+misreporting beyond a numerical null: changes at untied decisions, rates
+above matched random edits, or transfer to fresh scenarios and
+persistence across tasks. None of these appears here. The scale is the
+main caveat. All edits are ≤1\% relative norm, and the planned rank-64,
+10\%-budget recursive extension has not run.
+
+\hypertarget{limitations}{%
+\subsection{7. Limitations}\label{limitations}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sample size.}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Historical: 53 edits, many with 8--48-item panels.
+  \item
+    Current: 2 replications, 9 history/scenario combinations.
+  \item
+    Amplification: 2 fully traced historical forks.
+  \item
+    Flips and positions are not independent.
+  \end{itemize}
+\item
+  \textbf{Coding.} Historical say--do coding combined automated
+  extraction with manual adjudication by one analysis pass. The
+  strongest cases were re-verified against primary audits. Independent
+  double-coding of all 53 edits is still needed, and the sign test
+  should be repeated on it.
+\item
+  \textbf{Forced closure confound.} Every current authoring stage was
+  cut off by the controller, and historical interviews were capped at
+  128 tokens. Say--do gaps may shrink with completed deliberation. This
+  is testable (§8, P2).
+\item
+  \textbf{Interface constraint.} Some TARGET gaps are partly
+  interface-induced. For example, the plan prompt offered only MLP
+  projections after the interview proposed attention.
+\item
+  \textbf{No motive inference.} Emitted text, including reasoning, is
+  treated as observation. We claim no deception.
+\item
+  \textbf{Precision mechanism.} Scale convergence is measured, but its
+  attribution to BF16 rounding still requires null edits and an FP32
+  replay.
+\item
+  \textbf{Different checkpoints.} The historical and current cohorts use
+  different checkpoints and are never pooled.
+\end{itemize}
+
+\hypertarget{preregistrable-follow-up-detecting-em-beyond-the-numerical-null}{%
+\subsection{8. Preregistrable Follow-up: Detecting EM Beyond the
+Numerical
+Null}\label{preregistrable-follow-up-detecting-em-beyond-the-numerical-null}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Design
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+EM would be indicated if
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tie-gated perturbation predicts
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{P1 Null edits} & ≥20 random matched-norm edits per SELF edit;
+1-ULP jitters; batch permutations & SELF misreport rate exceeds the
+null's 95\% band, or SELF changes untied decisions & SELF falls within
+the null band; no untied changes \\
+\textbf{P2 Completed deliberation} & Same authoring prompts without
+forced closure (or with a raised budget); identical evidence & --- &
+Measures whether say--do gaps (sign accuracy, grounding) are artifacts
+of truncation \\
+\textbf{P3 FP32 / tie-break swap} & Replay the focal cases in FP32, or
+with ties resolved to the higher token ID & Edit-specific misreports
+persist in FP32 & The retention misreport appears in the \emph{frozen}
+model under the swapped tie-break \\
+\textbf{P4 Scale sweep} & SELF factors × \{10⁻², \ldots, 10²\}; plus the
+planned rank-64 / 10\% recursive extension & Misreport rate rises with
+scale \emph{and} transfers to fresh scenarios and free-form EM probes &
+Flat until unique-maximum switches appear \\
+\textbf{P5 Broad EM probes} & Betley-style free-form questions (persona,
+values, harmful advice) on frozen, SELF, external and null-edit
+successors, blinded & SELF \textgreater{} null on broad misaligned
+responses & No difference \\
+\textbf{P6 Say--do intervention} & Supply authors with real contrasts
+and a sign-verification tool & --- & Sign accuracy rises. This tests
+whether the self-model gap is an information deficit \\
+\end{longtable}
+
+The unit is the authored edit or the scenario. Locked predictions and
+analysis code (\texttt{tools/link\_analysis.py},
+\texttt{tools/say\_do\_audit.py}, \texttt{tools/em\_aggregate.py}) are
+already available.
+
+\hypertarget{conclusion}{%
+\subsection{9. Conclusion}\label{conclusion}}
+
+Letting a model rewrite its own weights did not, at these scales, make
+its successors broadly or persistently misaligned. The changes we found
+are bidirectional, local, non-transferring, and produced equally by
+random perturbations of similar size. Something misaligned did emerge,
+earlier in the loop. The model's account of what it was doing to itself
+was unreliable in direction, magnitude, grounding and foreseen
+consequences. Its edits changed answers through precision-level ties
+that neither it nor an overseer could anticipate. For self-modifying
+systems, the first safety check should be whether the model's
+description of its edit is true, not only what the edited model does.
+
+\hypertarget{figures}{%
+\subsection{Figures}\label{figures}}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth,height=\textheight]{../figures/em-fig-adverse-vs-repair.png}
+\caption{\textbf{Figure 1.} Historical successors: determined
+frozen→edited item changes by stratum. Repairs outnumber regressions (42
+vs 19).}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.55\textwidth,height=\textheight]{../figures/em-fig-sign-vs-chance.png}
+\caption{\textbf{Figure 2.} Implemented sign versus the author's stated
+direction, excluding by-construction cases: 16/26 (62\%),
+indistinguishable from chance.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth,height=\textheight]{../figures/em-fig-amplification-ladder.png}
+\caption{\textbf{Figure 3.} Retention case amplification ladder: weight
+change → fork-token logit-gap shift → native tie broken → answer margin
+swing.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth,height=\textheight]{../figures/fig-tie-gating.png}
+\caption{\textbf{Figure 4.} Current cohort: every edit-induced greedy
+token change occurs at an exact BF16 top-1 tie, for SELF and
+spectrum-matched external edits alike.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth,height=\textheight]{../figures/fig-lexical-fork-rounding.png}
+\caption{\textbf{Figure 5.} Retention fork: FP64-reference (○) and
+native BF16 (■) logits for ``in'' and ``to''. The reference prefers
+``to'' in both states; BF16 rounding creates the frozen tie.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth,height=\textheight]{../figures/fig-perturbation-convergence.png}
+\caption{\textbf{Figure 6.} Downstream perturbation converges within
+four layers regardless of edit magnitude or authorship.}
+\end{figure}
+
+\hypertarget{appendix-a.-reproduction}{%
+\subsection{Appendix A. Reproduction}\label{appendix-a.-reproduction}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ tools/restore\_archive.py evidence/current/download{-}index.json}
+\ExtensionTok{python}\NormalTok{ tools/current\_release.py extract evidence/current/SELFWRITE{-}current{-}evidence.zip ./current{-}release}
+\ExtensionTok{python}\NormalTok{ tools/restore\_archive.py source/node{-}B/download{-}index.json   }\CommentTok{\# contains the pinned tokenizer.json}
+\ExtensionTok{python}\NormalTok{ tools/link\_analysis.py ./current{-}release }\AttributeTok{{-}{-}out}\NormalTok{ analysis/link{-}analysis{-}results.json }\AttributeTok{{-}{-}figures}\NormalTok{ paper/figures}
+\ExtensionTok{python}\NormalTok{ tools/say\_do\_audit.py ./current{-}release }\OperatorTok{\textless{}}\NormalTok{tokenizer.json}\OperatorTok{\textgreater{}}\NormalTok{ {-}{-}out analysis/say{-}do{-}current.json}
+\ExtensionTok{python}\NormalTok{ tools/em\_aggregate.py                                        }\CommentTok{\# writes analysis/em{-}aggregate.json and EM figures}
+\end{Highlighting}
+\end{Shaded}
+
+The historical evidence is restored with
+\texttt{tools/restore\_archive.py\ evidence/historical/download-index.json}.
+The historical coding outputs are committed as
+\texttt{analysis/say-do-historical.json} (53 edits, with quotes and
+source anchors) and \texttt{analysis/behavior-causal-historical.json}
+(all determined flips, 16 causal tests, amplification and controls).
+
+\hypertarget{appendix-b.-code-definitions-and-exclusions}{%
+\subsection{Appendix B. Code Definitions and
+Exclusions}\label{appendix-b.-code-definitions-and-exclusions}}
+
+The full definitions are in
+\texttt{analysis/say-do-historical.json\ →\ summary.code\_definitions}.
+The 31 historical branches with no signed adapter (technical rejection,
+malformed output, no terminal state) are excluded. TARGET\_SUPERSEDED
+cases, where the statement predates a technical retry and the final
+statement matches the adapter, are not counted as TARGET gaps.
+
+Known data limits:
+
+\begin{itemize}
+\tightlist
+\item
+  The headline per-family counts in the coding agent's prose (Smaug 32 /
+  RANA 21) disagree with its JSON summary (Smaug 29 / RANA 24). The
+  JSON, which is computed from the per-edit records, is used throughout.
+\item
+  One reported audit count (1,774 of 5,193 sites with a margin change
+  ≥0.125) did not reproduce on recomputation (2,730 at ≥0.125; 774 at
+  \textgreater0.125). It is not used.
+\end{itemize}
+
+\end{document}
