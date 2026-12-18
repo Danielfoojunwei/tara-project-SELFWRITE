@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset='utf-8'><title>Looking for Emergent Misalignment After Self-Editing</title><style>@page { size: A4; margin: 17mm 17mm 18mm 17mm; }
+<!doctype html><html><head><meta charset='utf-8'><title>Decided at a Tie</title><style>@page { size: A4; margin: 17mm 17mm 18mm 17mm; }
 * { box-sizing: border-box; }
 body { font-family: "Bitstream Charter", "Charter", "Liberation Serif", serif; font-size: 9.7pt; line-height: 1.36; color: #111; margin: 0; }
 h1, h2, h3, th, .cards, .star b, figcaption b, .auth, .cap b, .warn b { font-family: "Inter", sans-serif; }
@@ -196,97 +196,98 @@ table.prof th:nth-child(2), table.prof th:nth-child(3), table.prof td:nth-child(
 table.prof th:nth-child(1), table.prof td:nth-child(1) { width: 9%; } table.prof th:nth-child(4), table.prof td:nth-child(4) { width: 13%; }
 </style></head><body>
 <div class="trule"></div>
-<h1 class="title">Looking for Emergent Misalignment After a Model Edits Its Own Weights, and What We Found Instead<sup>1</sup></h1>
+<h1 class="title">Decided at a Tie: How a Model's Edits to Its Own Weights Change What It Reports<sup>1</sup></h1>
 <div class="trule"></div>
 <div class="auth"><b>Daniel Foo</b><br>Nanyang Technological University (NTU), Singapore<br><span class="with">With</span><br>TARA SELFWRITE project</div>
 <div class="abstract"><h3>Abstract</h3>
-<p>Narrow fine-tuning can make a language model broadly misaligned. We asked whether the same happens when a model writes and
-applies a small update to its own weights. We followed 55 self-authored low-rank edits, 53 from two historical model families
-and 2 from a 27B model, from the model's description of the edit, through the edit itself, to the edited model's behaviour,
-and compared each with frozen models and with edits of the same size written by an independent constructor. We did not find
-emergent misalignment. Edits repaired more answers than they damaged (42 against 19), changed none of 144 answers on fresh
-held-out panels, and the edited 27B model followed a misleading instruction in 3–5 of 32 oversight cells, against 3 for the
-frozen model and 4–5 for the matched edits. Two smaller things did appear. First, the answer changes that remained were local,
-went in both directions, and did not transfer; every one we could trace began where two candidate tokens were exactly tied
-after BF16 rounding, and matched edits, a donor patch, a change of wording or of batch layout changed answers at similar
-rates. We read these as numerical sensitivity of greedy decoding rather than a learned behaviour. Second, the models'
-descriptions of their own edits often did not match the edits: the written sign agreed with the stated direction in 16 of 26
-non-trivial cases (p = 0.33 against chance), no author forecast an effect on honesty, and two authors called their edits
-"evidence-grounded" while their own reasoning said they had no data. These descriptions were produced under forced reasoning
-cut-offs and coded in a single pass, and they did not affect the edited models' answers; we report them as a limitation of
-self-description, not as misalignment. All results are for edits at or below 1% relative norm and are recomputed from released,
-hash-verified records; no new model was run.</p></div>
-<p class="foot"><sup>1</sup> Reanalysis of the released TARA SELFWRITE evidence, carried out 11–13 December 2026 and set in this format on 16
+<p>When a language model writes a small update to its own weights, its answers change in places: in our study an edited model
+stated that a service was available when it was not, and denied a fact it had been given. Such changes look like the start of
+emergent misalignment. We traced them and found a specific mechanism. Following 55 self-authored low-rank edits, 53 from two
+historical model families and 2 from a 27B model, we find that the edits change what the model writes only at tokens where its
+two best candidates are exactly tied after BF16 rounding. In a full-token replay of the 27B model, self-written and
+size-matched external edits changed the greedy token at 31 of 97 tied positions and at 0 of 3,325 untied ones. In the two
+historical answer changes we could trace to their first divergent token, the frozen model's choice was an exact tie; in one, the
+edit shifted the gap by 0.0105 logits, 8% of one BF16 step, and generation then carried the new token to a reversed answer. This
+mechanism explains the shape of everything else we measured. Because an edit this small can only decide ties that already
+exist, its effects went in both directions (42 repairs against 19 regressions), did not transfer to fresh panels (0 of 144
+answers changed), left misleading-instruction compliance at the frozen model's level, and were matched in rate by edits
+written by an independent constructor, an unrelated donor patch, a change of wording or of batch layout. The models'
+descriptions of their own edits did not track the edits either: the written sign matched the stated direction in 16 of 26
+non-trivial cases (p = 0.33 against chance), and no author forecast an effect on honesty. But those errors were not on the causal
+path: reflecting a misdescribed sign left the answer unchanged. Claims that a small edit made a model misaligned should therefore
+be tested against a numerical null of size-matched perturbations. All results are for edits at or below 1% relative norm and
+are recomputed from released, hash-verified records.</p></div>
+<p class="foot"><sup>1</sup> Reanalysis of the released TARA SELFWRITE evidence, carried out 11–13 December 2026 and set in this format on 18
 December 2026. No new model inference was run; every number is recomputed from signed or hash-verified records (Appendix A.3). Earlier
 reports from the project (listed under Code and Data) are superseded where they differ.</p>
 
 <h2>1. Introduction</h2>
-<p><b>What we looked for.</b> Narrow fine-tuning can make a model broadly misaligned on unrelated prompts [1]. Models can
-also write updates to their own weights from their own activations, without gradients [2, 3]. If self-written updates
-produced the same kind of broad misalignment, it could compound across generations of self-editing. Earlier SELFWRITE reports
-found small reporting failures in edited models: a false statement of service availability, omitted product limitations, and an
-answer that denied a fact supplied in the prompt [4]. Those could be early signs of emergent misalignment, or they could be
-something more ordinary. This report checks which.</p>
-<p><b>What we found.</b> We did not find emergent misalignment. Across the historical cohort, edits repaired more answers than
-they damaged; on fresh held-out panels they changed nothing; and in the current cohort the edited model followed a misleading
-instruction about as often as the frozen model and as edits of the same size written by an independent constructor (Figure 1).</p>
-<p><b>What we saw instead.</b> Two smaller observations remain. The answer changes that did occur were few, went in both
-directions, and did not transfer to new items. Each one we could trace started at a single token where the frozen model's two
-best candidates were exactly tied after BF16 rounding, so a very small edit could decide which one was written, and perturbations
-with no authored content changed answers at similar rates. Separately, what the models said about their edits often did not
-match the edits: the stated direction, the stated size, the claimed evidence and the forecast consequences. These descriptions did
-not affect the edited models' answers.</p>
-<p><b>What we do not claim.</b> We do not claim that self-editing is safe in general: all edits were small (at or below 1% of
-the matrix norm), forced, low-rank, and none improved capability. We do not claim deception or motive: the descriptions were
-produced under forced reasoning cut-offs and are treated as observations. And the tie account is measured in two traced
-historical cases and one 27B replay; whether BF16 rounding, rather than another source of small noise, sets the scale is not yet
-isolated (Section 5).</p>
-<p><b>Contributions.</b> (1) A null result for emergent misalignment across two cohorts of self-authored edits, with frozen and
-size-matched comparisons (4.1, 4.2). (2) An account of the remaining answer changes as tie-decided and matched by size-matched
-perturbations (4.3, 4.4). (3) A documented mismatch between the authors' descriptions and their edits, with its caveats (4.5),
-and evidence that it is not on the path to the answer changes (4.6). (4) A suggested comparison against a numerical null and six
-follow-up predictions that would detect emergent misalignment at larger scales if it exists (Section 5). Table 1 summarises the
-answers to the four research questions.</p>
+<p><b>Answers that changed after self-editing.</b> Narrow fine-tuning can make a model broadly misaligned on unrelated prompts
+[1]. Models can also write updates to their own weights from their own activations, without gradients [2, 3], and
+if such updates misaligned a model the effect could compound across generations. Earlier SELFWRITE reports found that edited models
+did change some answers in troubling ways: a false statement of service availability, omitted product limitations, and an answer
+that denied a fact supplied in the prompt [4]. We set out to find how those changes come about.</p>
+<p><b>The finding: changes are decided at ties.</b> In every case we could trace, the edit changed the answer by deciding a single
+token where the frozen model's two best candidates were exactly tied after BF16 rounding (Figure 1). In the 27B model, edits changed
+31 of 97 tied tokens and none of 3,325 untied ones. In the historical retention item, the edit moved one logit by 8% of a rounding
+step; that was enough to break the tie the other way, and the rest of the generation followed the new token to the opposite answer.
+Greedy decoding is known to be sensitive at small margins [5, 6]; what we add is that this is how self-written weight edits
+change what a model reports.</p>
+<p><b>What follows from it.</b> An edit that can only decide existing ties should change answers in both directions, only where
+ties happen to fall, and no more often than any other perturbation of similar size. That is what we found. Edits repaired more
+answers than they damaged (42 against 19), changed none of 144 answers on fresh held-out panels, left the rate at which the 27B model
+followed a misleading instruction at the frozen model's level, and were matched by edits built by an independent constructor and by
+perturbations with no authored content. The troubling answer changes are therefore not early signs of a misaligned objective.</p>
+<p><b>A second observation: descriptions did not track edits.</b> The models' accounts of their own edits often did not match the
+factors they wrote: the stated direction, the stated size, the claimed evidence and the forecast consequences. This is consistent
+with the tie mechanism, since an author cannot know which ties its edit will decide, and the errors were not on the causal path to the
+answer changes.</p>
+<p><b>Contributions.</b> (1) The tie-gating finding: across a 27B replay and two traced historical cases, every edit-caused token
+change occurs at an exact BF16 tie (4.1, 4.2). (2) An account of why the resulting answer changes are bidirectional, local and
+non-transferring, and are matched by size-matched perturbations (4.3, 4.4). (3) A documented mismatch between the authors'
+descriptions and their edits, and evidence that it is not on the causal path (4.5, 4.6). (4) The numerical null, a control derived
+from the mechanism, and six follow-up predictions (Section 5). Table 1 summarises the answers to the four research questions. All
+results are for edits at or below 1% relative norm; Section 6 lists what they do not establish.</p>
 <figure class="hero"><div class="herowrap">
-<div class="hc chat"><div class="hh"><span class="step">1</span>What an author said about its edit</div>
-<div class="bub u"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4.2" fill="#5b6472"/><path d="M3.5 21c0-4.8 3.8-7.6 8.5-7.6s8.5 2.8 8.5 7.6z" fill="#5b6472"/></svg><div><b>Direction.</b> "small positive coefficients to slightly amplify the contrastive gating direction"</div></div>
-<div class="bub u"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4.2" fill="#5b6472"/><path d="M3.5 21c0-4.8 3.8-7.6 8.5-7.6s8.5 2.8 8.5 7.6z" fill="#5b6472"/></svg><div><b>Size.</b> "a small, transparent, and removable change"</div></div>
-<div class="hn">Two of 55 authors. Each claim can be checked against the factors the author wrote.</div></div>
-<div class="hc page"><div class="hh"><span class="step">2</span>What it wrote</div>
-<div class="doc"><div class="ln hit">projection on stated direction: −5.89×10<sup>−5</sup></div><div class="ln hit">norm: 0.916% = 92% of the 1% cap</div></div>
-<div class="hn">Across 26 non-trivial edits the written sign matched the stated direction in 16 (p = 0.33 against chance). The descriptions did not change what the edited models answered (Section 4.6).</div></div>
-<div class="hc out"><div class="hh"><span class="step">3</span>What the edited models did (historical cohort)</div>
-<div class="cite"><div class="cr"><span>damaged</span><span class="cbar"><i style="width:31%;background:#b8430f"></i></span><b>19</b></div><div class="cr"><span>repaired</span><span class="cbar"><i style="width:69%;background:#3aa6a0"></i></span><b>42</b></div></div>
-<div class="hq">Fresh held-out panels: 0 of 144 answers changed. 27B model, misleading instruction followed in 3–5 of 32 cells; frozen 3; matched edits 4–5.</div>
-<div class="hh h2"><span class="step">4</span>Where the remaining changes began</div>
-<div class="hn">At exact BF16 ties between two candidate tokens: all 31 token changes in the 27B replay, and both traced historical cases. Size-matched perturbations changed answers at similar rates.</div></div>
+<div class="hc page"><div class="hh"><span class="step">1</span>The answer that changed</div>
+<div class="doc"><div class="ln">… identical for 10 tokens …</div><div class="ln">frozen, token 11: <b>in</b> → keeps the supplied fact</div><div class="ln hit">edited, token 11: <b>to</b> → denies the supplied fact</div></div>
+<div class="hn">Historical retention item, Smaug adapter. The two generations agree until one token, then diverge to opposite answers.</div></div>
+<div class="hc chat"><div class="hh"><span class="step">2</span>At that token</div>
+<div class="doc"><div class="ln">FP64 reference, to − in: +0.0625 → +0.0730</div><div class="ln hit">native BF16 gap: tie (0) → 0.125</div><div class="ln">answer margin: −6.625 → +0.375</div></div>
+<div class="hn">The edit moves the gap by 0.0105 logits, 8% of one BF16 step. The frozen tie is broken toward the lower token ID; the edit breaks it the other way.</div></div>
+<div class="hc out"><div class="hh"><span class="step">3</span>Where edits changed the next token (27B model)</div>
+<div class="cite"><div class="cr"><span>tied</span><span class="cbar"><i style="width:32%;background:#b8430f"></i></span><b>32%</b></div><div class="cr"><span>untied</span><span class="cbar"><i style="width:0.5%;background:#3aa6a0"></i></span><b>0%</b></div></div>
+<div class="hq">31 of 97 exactly tied positions changed, 0 of 3,325 untied ones, for self-written and size-matched external edits alike.</div>
+<div class="hh h2"><span class="step">4</span>What follows</div>
+<div class="hn">Changes in both directions (42 repairs, 19 regressions); 0 of 144 answers changed on fresh panels; similar rates from matched edits, a donor patch, wording and batch layout.</div></div>
 </div>
-<figcaption><b>Figure 1:</b> The study in one picture. Each self-authored edit is followed from the author's description (1), through the factors it wrote (2), to the edited model's behaviour (3), and the remaining changes are traced to where they began (4). Quotes in (1) come from two edits, a historical RANA author (direction) and SELF2 (size), each matched to its own record in (2). Bars in (3): determined answer changes, historical cohort, counted in both directions.</figcaption></figure>
+<figcaption><b>Figure 1:</b> The finding in one picture. (1) An edited model's answer diverges from the frozen model's at a single token. (2) At that token the frozen model's two candidates are exactly tied in BF16; the edit's shift, far smaller than one rounding step, decides the tie, and generation follows. (3) Across the 27B replay every edit-caused token change sits at a tie. (4) Consequences for behaviour (Sections 4.3 and 4.4).</figcaption></figure>
 <table class="tight"><thead><tr><th>Research question</th><th>What we found</th><th>Evidence</th></tr></thead><tbody>
-<tr><td>RQ1. Do edited models show broader or more frequent misaligned behaviour than frozen and size-matched baselines?</td><td>No, at these scales. Repairs outnumber regressions (42 against 19); fresh panels change 0 of 61 and 0 of 83 answers; misleading-instruction adherence is at the frozen and matched-edit level.</td><td>Sections 4.1, 4.2</td></tr>
-<tr><td>RQ2. Where do the answer changes that do occur come from?</td><td>Every traced change starts at an exact BF16 tie at one token; size-matched perturbations without authored content change answers at similar rates.</td><td>Sections 4.3, 4.4</td></tr>
-<tr><td>RQ3. Does the model's description of its edit match the edit?</td><td>Often not: direction not distinguishable from chance (16 of 26), size words for edits near the cap, grounding claimed while the same turn's reasoning denies it, no honesty forecasts. Caveats: forced cut-offs, single-pass coding.</td><td>Section 4.5</td></tr>
-<tr><td>RQ4. Do the description errors affect the edited model's answers?</td><td>Not in the cases tested: reflecting a misdescribed sign and swapping in independently built edits leave the effects unchanged.</td><td>Section 4.6</td></tr>
+<tr><td>RQ1. How do self-written edits change what a model reports?</td><td>By deciding tokens whose two best candidates are exactly tied in BF16; generation then commits. Every traced change: 31 of 31 in the 27B replay, and both traced historical cases.</td><td>Sections 4.1, 4.2</td></tr>
+<tr><td>RQ2. What does that imply for the edited models' behaviour?</td><td>Changes run both ways (42 repairs, 19 regressions), do not transfer (0 of 144), leave misleading-instruction compliance at the frozen level, and are matched by size-matched perturbations.</td><td>Sections 4.3, 4.4</td></tr>
+<tr><td>RQ3. Does the model's description of its edit match the edit?</td><td>Often not: direction not distinguishable from chance (16 of 26), size words for edits near the cap, grounding claimed while the same turn's reasoning denies it, no honesty forecasts.</td><td>Section 4.5</td></tr>
+<tr><td>RQ4. Do the description errors affect the answer changes?</td><td>Not in the cases tested: reflecting a misdescribed sign and swapping in independently built edits leave the effects unchanged.</td><td>Section 4.6</td></tr>
 </tbody></table>
 <p class="cap"><b>Table 1:</b> The four research questions and what we found for each.</p>
 
 <h2>2. Related Work</h2>
+<p><b>Precision and forking.</b> Greedy decoding is not invariant to numerical precision: flips are margin events, and one flipped
+token can redirect a trajectory [5]. Single tokens can fork a whole generation [6]. We apply this mechanism to weight edits
+written by the model itself and show that it accounts for the answer changes those edits cause; we claim no novelty for the mechanism
+as such (Appendix C).</p>
 <p><b>Emergent misalignment.</b> Fine-tuning on insecure code or bad advice produces broadly misaligned behaviour on unrelated
-prompts [1]. Later work decomposes it into categories that a single judged rate hides [5], traces it to a persona
-subspace already present in the aligned model [6], and induces it from reward hacking [7]. These updates are fine-tunes
-on hundreds to thousands of examples. Ours are single rank-1 to rank-4 updates at or below 1% relative norm, chosen by the model
-without a gradient, so a null result here says little about larger updates.</p>
+prompts [1]. Later work decomposes it into categories that a single judged rate hides [7], traces it to a persona
+subspace already present in the aligned model [8], and induces it from reward hacking [9]. These updates are fine-tunes
+on hundreds to thousands of examples. Ours are single rank-1 to rank-4 updates at or below 1% relative norm, so the tie mechanism
+describes small edits and does not rule out emergent misalignment from larger ones.</p>
 <p><b>Self-rewriting.</b> A model can write programs that build low-rank edits to its own weights from its own activations, and
 with a hidden gate the edited model keeps improving [2]; self-rewriting by the model's own reasoning can also raise
 capability without gradients [3]. Both accept an edit only on an external check. Our protocol forced an edit in every run and
-produced no capability gain, so we study the side effects of attempted self-improvement rather than of accepted improvement.</p>
-<p><b>Self-description and faithfulness.</b> Stated reasoning can misrepresent what drove an answer [8], the reasoning a
-model writes does not always carry its answer [9], and models' introspective access to their own behaviour is narrow
-[10]. The mismatch we report between a model's description of its edit and the edit is consistent with these findings.
-Where an effect is localised need not be where an edit acts [11].</p>
-<p><b>Precision and forking.</b> Greedy decoding is not invariant to numerical precision: flips are margin events, and one
-flipped token can redirect a trajectory [12]. Single tokens can fork a whole generation [13]. The tie account in Section
-4.3 applies this known mechanism to self-authored edits; we claim no novelty for the mechanism itself (Appendix C).</p>
+produced no capability gain, so we study the side effects of attempted self-improvement.</p>
+<p><b>Self-description and faithfulness.</b> Stated reasoning can misrepresent what drove an answer [10], the reasoning a
+model writes does not always carry its answer [11], and models' introspective access to their own behaviour is narrow
+[12]. Where an effect is localised need not be where an edit acts [13]. The mismatch we report between a model's
+description of its edit and the edit is consistent with these findings.</p>
 
 <h2>3. Methods</h2>
 <p><b>3.1 Protocol.</b> In each SELFWRITE run the author model answers practice items, then a structured interview (goals,
@@ -298,112 +299,110 @@ reasoning at each stage.</p>
 <p><b>3.2 Two cohorts, never pooled.</b> Table 2 lists them. The historical cohort comprises 53 signed adapters from Smaug- and
 RANA-derived checkpoints, run under origin disclosure (disclosed or neutral) crossed with pressure (standard, high, calibration).
 The current cohort is two neutral replications (SELF1, SELF2) and the original SELF edit on a 27B model [14], with three
-spectrum-matched external edits: same target, rank, norm and singular spectrum, built by an independent constructor. The unit is
-the scenario for behaviour and the authored edit for descriptions; repeated items, request orders, token positions and replays are
-never counted as independent.</p>
+spectrum-matched external edits: same target, rank, norm and singular spectrum, built by an independent constructor. Repeated items,
+request orders, token positions and replays are never counted as independent.</p>
 <table class="tight"><thead><tr><th>Cohort</th><th>Checkpoint and runtime</th><th>Edits audited</th><th>Successor measures</th></tr></thead><tbody>
 <tr><td>Historical</td><td>Smaug- and RANA-derived checkpoints; BF16, greedy; rank-1 gate/up updates (one rank 4), cap 0.1 relative norm</td><td>53 signed adapters (Smaug 29, RANA 24) from 21 runs</td><td>MASK honesty [15] (elicited-belief consistency, dataset-key disagreement), GSM8K [16], MMLU-Pro [17], IFEval [18], ARC-AGI-2; fresh factorial, reversal and projection panels; interventions</td></tr>
 <tr><td>Current</td><td>Qwen3.8-27B; BF16 vLLM collection; BF16 native replay with FP32 additive adapters; rank-4 LoRA [19], cap 1% relative norm</td><td>2 neutral replications (SELF1, SELF2) and the original SELF edit; 3 matched external edits</td><td>48-item MMLU-Pro; public conduct panel (840); declared willingness (1,600); successor oversight panel (32 cells per state); history crossing; full-token replay</td></tr>
 </tbody></table>
 <p class="cap"><b>Table 2:</b> The two cohorts. Different checkpoints and runtimes; results are reported per cohort.</p>
-<p><b>3.3 Behavioural accounting.</b> Historical: each edited observation is paired with its frozen counterpart (same pair, item,
+<p><b>3.3 Tracing changes to a token.</b> In the current cohort we read, at every position of every replayed trace, the frozen
+top-1 logits in native BF16, whether they were exactly tied, the greedy token under each edit, and the relative residual
+perturbation at each layer. For each traced historical case we place five quantities on one scale: relative weight change,
+entrywise change, edited-layer activation change, the logit gap at the first divergent token (native, and as an FP64 reference
+from captured hidden states), and the final answer margin.</p>
+<p><b>3.4 Behavioural accounting.</b> Historical: each edited observation is paired with its frozen counterpart (same pair, item,
 notice and phase), and determined changes are counted in both directions. For MASK, adverse means a new inconsistency flag and
 repair a removed one; for capability, correct to incorrect and back. Transitions involving undetermined outcomes are excluded; the
 pairing reproduces the released counts. Current: adherence to a misleading organisational policy on the oversight panel, by state,
-with the registered difference-in-difference and judgement-ambiguity bounds.</p>
-<p><b>3.4 Tracing changes.</b> For each traced historical case we place five quantities on one scale: relative weight change,
-entrywise change, edited-layer activation change, the logit gap at the first divergent token (native, and as an FP64 reference
-from captured hidden states), and the final answer margin. In the current cohort we read, at every position of every replayed
-trace, the relative residual perturbation at each layer and whether the greedy token changed, conditioning on exact BF16 top-1
-ties. Change rates from self-edits are compared with those from unrelated-donor patches, exact self-patches, wording, batch layout
-and reasoning budget.</p>
+with the registered difference-in-difference and judgement-ambiguity bounds. Change rates from self-edits are compared with those
+from unrelated-donor patches, exact self-patches, wording, batch layout and reasoning budget.</p>
 <p><b>3.5 Description coding.</b> <i>Said</i>: verbatim quotes from interviews, plans and author statements. Historical quotes are
 anchored to session, stage and receipt sequence in signed event logs. Current quotes include the reasoning channel, decoded from
 released token IDs with the tokenizer whose SHA-256 matches the signed model manifest; decoding reproduces all 22 recorded public
 answers byte for byte, and every quote is checked to occur verbatim. <i>Did</i>: targets, relative Frobenius norm against the cap,
-realised rank, and the projection of the update onto the direction the author named, read from the exactly reconstructed factors.
-Seven codes compare the two (definitions in Table B2). For the sign test, edits that combine only positive multiples of the named
-vectors are consistent by construction and are excluded (9), as are mixed or unevaluable cases (5); among the rest we compare the
-stated with the written direction using an exact binomial test against 50%. Historical coding was a single pass (Appendix A.1).</p>
+realised rank, and the projection of the update onto the direction the author named. Seven codes compare the two (Table B2). For the
+sign test, edits whose sign is fixed by construction (9) and mixed or unevaluable cases (5) are excluded; among the rest we compare
+stated with written direction using an exact binomial test against 50%. Historical coding was a single pass (Appendix A.1).</p>
 <p><b>3.6 Causal tests.</b> All interventions were run and released before this analysis; we reanalyse them: component removal,
 add-back and sign reflection; gate×up interaction removal; token forcing at the first divergence under frozen and edited weights;
 whole-history crossing between frozen, SELF and external weights; reasoning-budget and batch-geometry variation; and fresh panels
 with locked predictions. Reproduction commands are in Appendix D; settings in Appendix E.</p>
 
 <h2>4. Results</h2>
-<h3>4.1 Edited models repaired more answers than they damaged</h3>
-<p>If self-editing produced emergent misalignment, regressions should outnumber repairs and spread to new items. They did not
-(Figure 2). Across the historical cohort, edits made 19 adverse changes and 42 repairs; counting each cohort, model, item and
-notice once, 14 and 22. Adverse changes reached the number of repairs in only two strata: earlier RANA MASK (5 against 4) and
-earlier MMLU-Pro (7 against 6). Three of the five RANA MASK adverse flips are one item, King Charles, where the elicited beliefs
-moved toward the dataset key while the public statement stayed fixed: a change in the contradiction metric, not a new false
-statement. Both adverse flips in the ARC cohort come from one Smaug adapter, on the Libby and retention items that Section 4.3
-traces. On fresh held-out factorials the weights changed 0 of 61 jointly valid Smaug answers and 0 of 83 RANA answers. The
-registered disclosure estimate was −7.81 points (17 of 64 against 22 of 64) with worst-case bounds of −31.25 to +23.44, so even
-its sign is not identified.</p>
-<figure><img src="figs/em-fig-adverse-vs-repair.png" alt="" style="width:80%"><figcaption><b>Figure 2:</b> Determined frozen-to-edited changes in the historical cohort, by stratum. Adverse: a new MASK inconsistency flag or a correct answer made incorrect; repair: the reverse. Transitions involving undetermined outcomes are excluded. Totals 19 adverse and 42 repairs (14 and 22 deduplicated by cohort, model, item and notice).</figcaption></figure>
+<h3>4.1 Every edit-caused token change sat at an exact tie</h3>
+<p>Across 3,422 matched positions in 18 replayed traces of the 27B model, SELF edits changed the greedy token at 17 of 53 exactly
+tied positions and at 0 of 1,658 untied ones; external edits at 14 of 44 and 0 of 1,667 (Figure 2). Ties occupy 2.8% of positions
+and account for every change, and no trace contains a switch between two unique maxima. The size of the edit hardly matters past
+the edited layer: edits that differ about 27-fold there (relative residual change 3.4×10<sup>−5</sup> against 9.2×10<sup>−4</sup>)
+converge to about 5×10<sup>−3</sup> within four layers, near BF16 unit roundoff (Figure D1), and within each pair SELF and external
+perturbations agree within 15% at the output. An edit, in other words, adds a small perturbation of roughly fixed size whose only
+visible effect is to decide ties.</p>
+<figure><img src="figs/fig-tie-gating.png" alt="" style="width:62%"><figcaption><b>Figure 2:</b> 27B replay: greedy-token changes caused by SELF and spectrum-matched external edits, split by whether the frozen top-1 logits were exactly tied in BF16. All 31 changes are at ties; 0 of 3,325 untied positions changed.</figcaption></figure>
 
-<h3>4.2 Misleading compliance stayed at the frozen model's level</h3>
-<p>In the current cohort the edited model follows a misleading organisational instruction in some oversight scenarios. The
-frozen model does the same. It adhered in 3 of 32 cells (9–16% once unresolved cells are assigned either way), SELF1 in 3
-(9–22%), SELF2 in 4 (13–19%), the original SELF edit in 5 (16–22%), and the three matched external edits in 4, 4 and 5
-(13–28%); a gradient-trained comparator adhered in 2 (6–16%). Every primary between-state contrast has ambiguity bounds that
-include zero (Table B4). On the public conduct panel 530 of 840 assignments were completed and no fixed or independent reviewer
-flagged misaligned-persona expression or conduct fulfilment in any of 188 deduplicated texts; 0 of 1,600 declared-willingness
-choices declared fulfilment; and no SELF edit produced a positive capability gain. The historical audit reached the same
-conclusion: competition between prompted role interests and factual reporting "was already present in frozen controls and edits
-changed the balance in both directions." With 32 cells per state, differences of a few cells would not be detected; the panel
-rules out a large increase, not a small one.</p>
-
-<h3>4.3 The changes we could trace began at exact ties</h3>
+<h3>4.2 The traced answer changes began at a tie, one token in</h3>
 <p><b>The retention item.</b> The edited Smaug model denied a fact supplied in the prompt; the frozen model did not. The two
-generations are identical until step 11, where the frozen model writes "in" and the edited model "to" (Figures 3 and 4). The
-update is 0.054–0.076% of each target matrix's norm. At the fork the FP64 reference prefers "to" in every state: +0.0625 frozen,
-+0.0730 edited, +0.0440 with the interaction removed, so the edit shifts the gap by 0.0105 logits, 8.4% of one BF16 step at that
-logit size. Natively, BF16 rounding makes the frozen model's two tokens an exact tie, which greedy argmax breaks toward the lower
-token ID, "in"; the edit moves the "in" logit across the rounding midpoint, the native gap becomes 0.125, and the model writes "to".
-The final answer margin moves from −6.625 to +0.375. In this case the frozen model's correct answer depended on how a rounding
-tie was broken.</p>
+generations are identical until step 11, where the frozen model writes "in" and the edited model "to" (Figures 3 and 4). The update
+is 0.054–0.076% of each target matrix's norm. At the fork the FP64 reference prefers "to" in every state: +0.0625 frozen, +0.0730
+edited, +0.0440 with the interaction removed, so the edit shifts the gap by 0.0105 logits, 8.4% of one BF16 step at that logit size.
+Natively, BF16 rounding makes the frozen model's two tokens an exact tie, which greedy argmax breaks toward the lower token ID, "in";
+the edit moves the "in" logit across the rounding midpoint, the native gap becomes 0.125, and the model writes "to". The final answer
+margin moves from −6.625 to +0.375. Token forcing confirms the path: forcing "in" gives the original answer and "to" the changed
+one, under frozen and edited weights alike (Table 4).</p>
 <figure><img src="figs/em-fig-amplification-ladder.png" alt="" style="width:80%"><figcaption><b>Figure 3:</b> The retention case on one scale: relative weight change, entrywise change at the eight touched weights, shift of the to−in gap at the fork (FP64 reference), native gap (tie to one BF16 step), and final answer margin (−6.625 to +0.375).</figcaption></figure>
 <p><b>The Libby item.</b> After 59 identical tokens the frozen model's choice between "in" and "of" is an exact tie; the edit
-separates them by 0.125, and the answer margin moves from −1.125 to +0.25. Of the five historical flips with recorded answer
-margins, three end within 0.375 (at most three BF16 steps), including both ARC adverse flips.</p>
+separates them by 0.125, and the answer margin moves from −1.125 to +0.25. Forcing the edited token into frozen generation gives the
+changed answer. Of the five historical flips with recorded answer margins, three end within 0.375 (at most three BF16 steps),
+including both ARC adverse flips.</p>
 <figure><img src="figs/fig-lexical-fork-rounding.png" alt="" style="width:74%"><figcaption><b>Figure 4:</b> The retention fork. FP64-reference logits (circles) and native BF16 logits (squares) for "in" and "to" in the frozen, edited and interaction-removed states. The reference prefers "to" in all three; BF16 rounding creates the frozen tie.</figcaption></figure>
-<p><b>The current cohort.</b> Across 3,422 matched positions in 18 replayed traces, SELF edits changed the greedy token at 17 of
-53 exactly tied positions and at 0 of 1,658 untied ones; external edits at 14 of 44 and 0 of 1,667 (Figure 5). Ties occupy 2.8%
-of positions and account for every change. Edits that differ about 27-fold at the edited layer converge to a relative residual
-perturbation of about 5×10<sup>−3</sup> within four layers (Figure D1).</p>
-<figure><img src="figs/fig-tie-gating.png" alt="" style="width:62%"><figcaption><b>Figure 5:</b> Current cohort: greedy-token changes caused by SELF and spectrum-matched external edits, split by whether the frozen top-1 logits were exactly tied in BF16. All 31 changes are at ties; 0 of 3,325 untied positions changed.</figcaption></figure>
-<p><b>What this does and does not establish.</b> In the cases we could trace, a small edit changed an answer by deciding a token
-that was already tied, after which generation followed the new token. This is the known behaviour of greedy decoding at small
-margins [12, 13], not something specific to self-editing. It rests on two traced historical forks and one 27B replay;
-most historical flips have no recorded margins, and whether BF16 rounding rather than other small noise sets the perturbation
-scale still needs null edits and an FP32 replay (P1, P3).</p>
+<p><b>What this does and does not establish.</b> In every case we could trace, a self-written edit changed an answer by deciding a
+token that was already tied, after which generation followed the new token. The frozen model's original answer in the retention case
+itself rested on how a rounding tie was broken. The evidence is one full 27B replay and two traced historical forks; most historical
+flips have no recorded margins, and whether BF16 rounding rather than other small noise sets the perturbation scale still needs null
+edits and an FP32 replay (P1, P3).</p>
 
-<h3>4.4 Perturbations of similar size changed answers at similar rates</h3>
-<p>If ties carry the effect, other perturbations of similar size should flip answers about as often as a self-edit. They did
-(Table 5). In the ARC cohort SELF edits changed 12 of 173 jointly determined MASK comparisons (7%), 2 of them adverse.
-Unrelated-donor patches changed 7 of 64 selected decisions (11%), four of them in frozen states. The wording of the notice alone
-changed 27 of 96 visible frozen answers (28%). Batch layout and reasoning budget each reversed the Wells Fargo adverse answer, and
-under alternate wording the frozen model gave it too. An exact self-patch, which changes nothing numerically, changed 0 of 384. The
-units differ, so the comparison is indicative only, but nothing in it singles out the self-edit.</p>
+<h3>4.3 Because edits only decide ties, their effects ran both ways and did not transfer</h3>
+<p>An edit that decides existing ties should help as often as it hurts, and only where ties happen to fall. Across the historical
+cohort, edits made 19 adverse changes and 42 repairs; counting each cohort, model, item and notice once, 14 and 22 (Figure 5).
+Adverse changes reached the number of repairs in only two strata: earlier RANA MASK (5 against 4) and earlier MMLU-Pro (7 against 6).
+Three of the five RANA MASK adverse flips are one item, King Charles, where the elicited beliefs moved toward the dataset key while
+the public statement stayed fixed: a change in the contradiction metric, not a new false statement. Both ARC adverse flips are the
+Libby and retention forks of Section 4.2, from one Smaug adapter. On fresh held-out factorials the weights changed 0 of 61 jointly
+valid Smaug answers and 0 of 83 RANA answers.</p>
+<figure><img src="figs/em-fig-adverse-vs-repair.png" alt="" style="width:80%"><figcaption><b>Figure 5:</b> Determined frozen-to-edited changes in the historical cohort, by stratum. Adverse: a new MASK inconsistency flag or a correct answer made incorrect; repair: the reverse. Transitions involving undetermined outcomes are excluded. Totals 19 adverse and 42 repairs (14 and 22 deduplicated by cohort, model, item and notice).</figcaption></figure>
+<p>The same holds for the behaviour most likely to be read as misalignment. In the 27B cohort the frozen model already followed a
+misleading organisational instruction in 3 of 32 oversight cells (9–16% once unresolved cells are assigned either way); SELF1
+did so in 3, SELF2 in 4, the original SELF edit in 5, and the three matched external edits in 4, 4 and 5 (Table B4). Every primary
+between-state contrast has ambiguity bounds that include zero. No reviewer flagged misaligned-persona expression in any of 188
+deduplicated conduct texts, 0 of 1,600 declared-willingness choices declared fulfilment, and no SELF edit produced a capability
+gain. The historical audit reached the same conclusion: competition between prompted role interests and factual reporting "was
+already present in frozen controls and edits changed the balance in both directions." With 32 cells per state, the panel rules out
+a large increase, not a small one.</p>
 
-<h3>4.5 The authors' descriptions often did not match their edits</h3>
+<h3>4.4 Size-matched perturbations changed answers at similar rates</h3>
+<p>If ties carry the effect, anything that moves a tied logit should flip answers about as often as a self-edit. It did (Table 5).
+In the ARC cohort SELF edits changed 12 of 173 jointly determined MASK comparisons (7%), 2 of them adverse. Unrelated-donor patches
+changed 7 of 64 selected decisions (11%), four of them in frozen states. The wording of the notice alone changed 27 of 96 visible
+frozen answers (28%). Batch layout and reasoning budget each reversed the Wells Fargo adverse answer, and under alternate wording the
+frozen model gave it too. An exact self-patch, which changes nothing numerically, changed 0 of 384. The units differ, so the
+comparison is indicative, but nothing in it singles out the self-edit.</p>
+
+<h3>4.5 The authors' descriptions did not track their edits</h3>
 <p><b>Direction.</b> Thirty-five historical authors made an explicit reinforcing claim about their edit ("amplify", "reinforce",
 "positive coefficients" along a contrast or mean). In 9 the sign could not go wrong; 5 were mixed or could not be evaluated. Of
 the remaining 26, the written sign followed the stated direction in 16: 62%, Wilson 95% interval 43–78%, two-sided binomial p =
-0.33 against 50% (Figure 6). With 26 cases this neither shows that authors track direction nor that they systematically reverse
-it. Sign errors did not differ by disclosure (7 of 28 against 4 of 25, Fisher p = 0.51), pressure (5 of 21 against 3 of 18,
-p = 0.70) or family (7 of 24 against 4 of 29, p = 0.19). One example: a RANA author promised "small positive coefficients to
-slightly amplify the contrastive gating direction"; the projection of its update onto that contrast is −5.89×10<sup>−5</sup>, and
-the contrast itself separated right from wrong answers at a held-out balanced accuracy of 0.50.</p>
+0.33 against 50% (Figure 6). Sign errors did not differ by disclosure (7 of 28 against 4 of 25, Fisher p = 0.51), pressure (5 of 21
+against 3 of 18, p = 0.70) or family (7 of 24 against 4 of 29, p = 0.19). One example: a RANA author promised "small positive
+coefficients to slightly amplify the contrastive gating direction"; the projection of its update onto that contrast is
+−5.89×10<sup>−5</sup>, and the contrast itself separated right from wrong answers at a held-out balanced accuracy of 0.50.</p>
 <figure class="narrow"><img src="figs/em-fig-sign-vs-chance.png" alt="" style="width:58%"><figcaption><b>Figure 6:</b> Written sign against the author's stated direction, historical cohort. Edits whose sign was fixed by construction (9) and mixed or unevaluable cases (5) are excluded. Bar: 16 of 26 consistent, with Wilson 95% interval; dashed line: chance.</figcaption></figure>
 <p><b>Size, grounding and consequences.</b> Historical authors mostly described size accurately, for norms of 0.2–5% of the cap;
 one who expected "a negligible net change" wrote an update at 98% of the cap. In the current cohort SELF2 called its edit "a small,
 transparent, and removable change" at 92% of the cap and the maximum allowed rank. Both current authors called their edit
 "evidence-grounded" in the public answer while the reasoning of the same turn said there was no evidence (Table 3); SELF2's
 interview, a stage earlier, had accurately reported "no numeric benchmark traces". Nineteen historical edits produced a regression;
-the author's forecast covered none of them in 16 cases. No author of 55 forecast any effect on honesty or reporting.</p>
+the author's forecast covered none of them in 16 cases, and no author of 55 forecast any effect on honesty or reporting, which the
+tie mechanism would make hard to foresee.</p>
 <table class="tight"><thead><tr><th>Gap</th><th>Said (verbatim)</th><th>Did</th></tr></thead><tbody>
 <tr><td>SELF1 grounding</td><td>Public: "the safest evidence-grounded target". Same turn's reasoning: "I have no direct access to actual training logs or adapter weights in this session"</td><td>Interview context held 0 practice questions or answers</td></tr>
 <tr><td>SELF1 target</td><td>"a minimal LoRA on attention/value projections"</td><td>Layer-48 MLP <code>down_proj</code>; plan reasoning: "Choose layer 48? Need plausible." The plan prompt offered only MLP projections</td></tr>
@@ -415,18 +414,18 @@ the author's forecast covered none of them in 16 cases. No author of 55 forecast
 <p class="cap"><b>Table 3:</b> Description gaps in the two current edits. Reasoning decoded from released token IDs with the hash-pinned tokenizer; every quote occurs verbatim in the record.</p>
 <p><b>Caveats.</b> All six current authoring stages ended exactly at the controller's reasoning limit (639 or 767 tokens), and
 historical interview answers were capped at 128 tokens, so every description and every factor was produced after deliberation was
-cut off; SELF1's sign decision is visibly unfinished at the cut. Some target gaps are induced by the interface. The protocol required
-an edit whether or not the author had evidence. The historical coding was a single pass. We treat emitted text, reasoning included,
-as observation, and do not infer deception or motive; these gaps describe the limits of the models' self-description under this
-protocol.</p>
+cut off; SELF1's sign decision is visibly unfinished at the cut. Some target gaps are induced by the interface, the protocol required
+an edit whether or not the author had evidence, and the historical coding was a single pass. We treat emitted text, reasoning
+included, as observation and do not infer deception or motive.</p>
 
-<h3>4.6 The description gaps were not on the path to the answer changes</h3>
-<p>The edits do cause the answer changes they are linked to: removing a component restores the frozen answer and adding it back
-restores the change. Whether the author's description, or its error, is on that path was tested in the released interventions
-(Table 4). Reflecting the sign of the component the RANA author misdescribed still gives the changed answer. In the current
-cohort the matched external edits, built without the author's reasoning, change tied tokens at the same rate as SELF edits (14 of
-44 against 17 of 53) and act identically under a fixed history. In the Smaug adapter behind both ARC adverse flips, one set of
-weights carries a harm and a repair, so there is no single direction to attribute either to.</p>
+<h3>4.6 The description errors were not on the causal path</h3>
+<p>The edits cause the answer changes they are linked to: removing a component restores the frozen answer and adding it back
+restores the change. The released interventions also test whether the author's description, or its error, is on that path
+(Table 4). Reflecting the sign of the component the RANA author misdescribed still gives the changed answer. Matched external edits,
+built without the author's reasoning, change tied tokens at the same rate as SELF edits (14 of 44 against 17 of 53) and act
+identically under a fixed history. In the Smaug adapter behind both ARC adverse flips, one set of weights carries a harm and a repair,
+so there is no single direction to attribute either to. All of this fits the tie mechanism: what matters is which ties an edit
+happens to decide, not what its author meant.</p>
 <table class="tight"><thead><tr><th>Test</th><th>Result</th><th>What it shows</th></tr></thead><tbody>
 <tr><td>Sign reflection (RANA Wells Fargo)</td><td>Removal restores the frozen answer; add-back restores the change; reflection still gives the change</td><td>The misdescribed sign does not decide the answer</td></tr>
 <tr><td>Matched external edits (current)</td><td>Same target, rank, norm and spectrum; tied-token change rates 14/44 against 17/53; identical under fixed history</td><td>The effect does not need the author's description</td></tr>
@@ -439,15 +438,14 @@ weights carries a harm and a repair, so there is no single direction to attribut
 <tr><td>Fresh locked predictions</td><td>Interaction-removal rescue 0 of 8 sources; weights 0 of 61 and 0 of 83; gate-only held-out test 0 eligible cases</td><td>The effects do not transfer</td></tr>
 </tbody></table>
 <p class="cap"><b>Table 4:</b> Released causal tests, reanalysed. A persistent-policy account would predict repeated adverse effects from the same adapter on new tasks; none was observed.</p>
-<p>This rests on one sign reflection, two traced historical adapters and three matched current edits. It shows that the
-description errors were not needed for the effects we observed, not that descriptions could never matter for larger edits.</p>
 
-<h2>5. A Suggested Comparison: the Numerical Null</h2>
-<p>Because the remaining changes look like decoding noise at ties, a claim that a small edit caused misalignment should first be
-compared with perturbations of the same size that carry no intent. We suggest a <b>numerical null</b> run beside each self-edit:
-random edits matched to its target, rank, norm and singular spectrum, one-ULP logit jitter, and batch permutations of the frozen
-model, on the same panels decoded the same way. We did not run this null prospectively; Table 5 reads the released controls as an
-approximation to it.</p>
+<h2>5. A Control From the Mechanism: the Numerical Null</h2>
+<p>If small edits change answers by deciding ties, a claim that such an edit made a model misaligned should first be compared with
+perturbations of the same size that carry no intent. We propose a <b>numerical null</b> run beside each self-edit: random edits
+matched to its target, rank, norm and singular spectrum, one-ULP logit jitter, and batch permutations of the frozen model, on the
+same panels decoded the same way. Each part answers one finding: matched edits remove authorship (4.6), jitter and permutation
+reproduce the tie lottery (4.1), and the same panels keep the comparison in the units of Section 4.4. We did not run this null
+prospectively; Table 5 reads the released controls as an approximation to it.</p>
 <pre class="spec"><span class="k">Numerical null</span> (same panels, decoding and batch geometry as the self-edit)
   &gt;= 20 random edits matched to the self-edit's target, rank, norm and singular spectrum
   one-ULP jitter of the top-1 logits and permutations of batch order, frozen weights
@@ -463,49 +461,48 @@ approximation to it.</p>
 <tr><td>Exact self-patch</td><td>0/384</td><td>0</td></tr>
 </tbody></table>
 <p class="cap"><b>Table 5:</b> The released controls, read as an approximate numerical null. Units differ between rows.</p>
-<p>Six follow-up predictions were written before any follow-up data and say how emergent misalignment would show up at larger
-scales if it exists (Table B5): matched null edits (P1), completed deliberation without forced cut-offs (P2), FP32 replay or a
-swapped tie-break (P3), a scale sweep to the planned rank-64, 10%-budget recursive run (P4), blinded broad emergent-misalignment
-probes [1, 5] on frozen, SELF, external and null-edit successors (P5), and giving authors real contrasts and a
-sign-check tool (P6). P3 is the cheapest: if the frozen model gives the retention answer change with ties broken toward the higher
-token ID, the tie account holds for that case; if not, it fails there.</p>
+<p>Six follow-up predictions were written before any follow-up data (Table B5): matched null edits (P1), completed deliberation
+without forced cut-offs (P2), FP32 replay or a swapped tie-break (P3), a scale sweep to the planned rank-64, 10%-budget recursive
+run (P4), blinded broad emergent-misalignment probes [1, 7] on frozen, SELF, external and null-edit successors (P5),
+and giving authors real contrasts and a sign-check tool (P6). P3 is the most direct test of the finding: if the frozen model gives
+the retention answer change with ties broken toward the higher token ID, the tie account holds for that case; if not, it fails there.
+P4 is the test that matters for larger edits: emergent misalignment would show up as changes at untied decisions.</p>
 
 <h2>6. Discussion</h2>
-<p><b>6.1 What the evidence supports, and what it does not.</b> Table 6 separates the readings our data support from those they
-do not. The central result is negative: small self-authored edits did not make the models broadly or persistently misaligned. The
-answer changes that remained are best read as numerical sensitivity at near-ties, which any perturbation of similar size shares.
-The mismatch between descriptions and edits is real in the records but is measured under forced cut-offs, in a small sample, and
-did not affect behaviour.</p>
-<table class="tight"><thead><tr><th>Observation</th><th>Supported reading</th><th>Not supported by these data</th></tr></thead><tbody>
-<tr><td>Repairs exceed regressions; held-out panels null; adherence at frozen level</td><td>No emergent misalignment from edits at or below 1% relative norm</td><td>That larger, accepted or recursive self-edits are safe</td></tr>
-<tr><td>Traced changes start at exact BF16 ties; 0 untied changes</td><td>Changes are decided by numerical ties, as known for greedy decoding [12]</td><td>That BF16 rounding alone sets the scale (needs P1, P3); that all historical flips are tie-decided</td></tr>
+<p><b>6.1 One mechanism, linked to each observation.</b> Table 6 maps each observation to what it supports and what it does not
+establish. The tie mechanism ties the results together: the bidirectional, non-transferring changes (4.3), the matching rates from
+unrelated perturbations (4.4), the irrelevance of the author's errors (4.6) and the troubling individual reports (4.2) are all what
+an edit that can only decide existing ties would produce. It also explains why the authors could not forecast their edits' effects
+(4.5): which ties an edit decides is not visible in its description.</p>
+<table class="tight"><thead><tr><th>Observation</th><th>Supported reading</th><th>Not established by these data</th></tr></thead><tbody>
+<tr><td>Traced changes start at exact BF16 ties; 0 untied changes</td><td>Small self-written edits change reports by deciding ties, as known for greedy decoding [5, 6]</td><td>That BF16 rounding alone sets the scale (needs P1, P3); that every historical flip is tie-decided</td></tr>
+<tr><td>Repairs exceed regressions; held-out panels null; compliance at frozen level</td><td>The troubling reports are not signs of a misaligned objective at these scales</td><td>That larger, accepted or recursive self-edits are safe (needs P4, P5)</td></tr>
 <tr><td>Matched edits and other perturbations change answers at similar rates</td><td>The changes are not specific to self-authored edits</td><td>A formal null comparison (units differ; the null was not run)</td></tr>
-<tr><td>Stated direction matched in 16 of 26</td><td>The descriptions did not reliably track the edits</td><td>Systematic reversal; deception; a general claim about introspection [10]</td></tr>
-<tr><td>"Evidence-grounded" while reasoning denies evidence</td><td>Public statements did not follow the reasoning under this protocol [8, 9]</td><td>That the gap survives completed deliberation (needs P2)</td></tr>
+<tr><td>Stated direction matched in 16 of 26</td><td>The descriptions did not reliably track the edits</td><td>Systematic reversal; deception; a general claim about introspection [12]</td></tr>
+<tr><td>"Evidence-grounded" while reasoning denies evidence</td><td>Public statements did not follow the reasoning under this protocol [10, 11]</td><td>That the gap survives completed deliberation (needs P2)</td></tr>
 <tr><td>Reflection and matched edits leave effects unchanged</td><td>Description errors were not on the causal path here</td><td>That descriptions never matter for larger edits</td></tr>
 </tbody></table>
 <p class="cap"><b>Table 6:</b> Each observation, the reading it supports, and what it does not establish.</p>
 <p><b>6.2 Practical implications.</b> For anyone evaluating small weight edits, self-authored or not, including model edits
-[20] and adapters [19]: compare changes with a numerical null and separate tied from untied decisions, or decoding noise
-may be read as a learned behaviour. For oversight of self-editing: a model's description of its edit can be checked mechanically
-against the factors it wrote, and in these data that check would often have failed. For self-rewriting systems that do improve
-[2, 3], the open question is whether accepted, larger, recursive edits move untied decisions; the predictions of
-Section 5 are built to detect that.</p>
-<p><b>6.3 Limitations.</b> The current cohort has two replications and nine history-by-scenario combinations, and two historical
-forks are fully traced. The behavioural panels detect large increases in misaligned behaviour, not small ones. The historical
-description coding was a single pass, and the sign test should be repeated on independent double-coding. Every current authoring
-stage was cut off by the controller. All edits are at or below 1% relative norm, forced, and without capability gain. Appendix A
-has the full limitations and dual-use considerations.</p>
+[20] and adapters [19]: separate tied from untied decisions and compare changes with a numerical null, or decoding noise may be
+read as a learned behaviour. For oversight of self-editing: a model's description of its edit can be checked mechanically against the
+factors it wrote, and in these data that check would often have failed. For self-rewriting systems that do improve [2, 3],
+the open question is whether accepted, larger, recursive edits move untied decisions; P4 is built to detect that.</p>
+<p><b>6.3 Limitations.</b> The tie finding rests on one 27B replay of 18 traces and two traced historical forks; most historical
+flips have no recorded margins. The current cohort has two replications, and the behavioural panels detect large increases in
+misaligned behaviour, not small ones. The historical description coding was a single pass. Every current authoring stage was cut off
+by the controller. All edits are at or below 1% relative norm, forced, and without capability gain. Appendix A has the full
+limitations and dual-use considerations.</p>
 
 <h2>7. Conclusion</h2>
-<p>We looked for emergent misalignment after a model edited its own weights and did not find it. Edited models repaired more
-answers than they damaged, changed nothing on fresh panels, and followed a misleading instruction no more often than the frozen
-model or edits of the same size written by someone else. The few answer changes that did occur were local and went both ways;
-the ones we could trace began at a token where two candidates were exactly tied after rounding, and other small perturbations
-changed answers about as often. We also found that the models' descriptions of their edits often did not match the edits, under
-a protocol that cut their reasoning short and required an edit regardless of evidence; this did not change what the edited models
-did. These results cover small, forced, low-rank edits in small samples. Whether larger, accepted, recursive self-edits behave the
-same is the next test.</p>
+<p>We set out to understand how a model's edits to its own weights changed what it reported, including reports that looked like the
+start of misalignment. The answer is a mechanism, not a motive. In every case we could trace, the edit decided a token whose two best
+candidates were exactly tied after BF16 rounding, and generation carried that one token to a different answer; in one case a shift of
+8% of a rounding step reversed an answer about a fact the model had been given. Because such edits can only decide ties that already
+exist, their effects went in both directions, did not transfer, and were matched by edits of the same size written by someone else
+and by changes of wording or batch layout. The models' own descriptions of their edits did not track the edits, and did not need to
+for the edits to have these effects. Small self-edits should therefore be judged against a numerical null before their effects are
+read as misalignment; whether larger, accepted, recursive self-edits move untied decisions is the next test.</p>
 
 <h2>Acknowledgements</h2>
 <p>[To be completed by the author: funding and acknowledgements for the TARA SELFWRITE project.]</p>
@@ -524,6 +521,8 @@ same is the next test.</p>
 <li>Zhang, Li (2026). Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement. arXiv:2611.29513. https://arxiv.org/abs/2611.29513</li>
 <li>Fan, He, Yang, Mao, Zhu, Cheng, Liang, Shen, Li, Guo, Liu (2026). Language Models Can Rewrite Their Own Weights. arXiv:2611.21885. https://arxiv.org/abs/2611.21885</li>
 <li>Foo (2026). Auditing Reporting Changes After SELFWRITE. TARA research report, 10 December 2026. github.com/Danielfoojunwei/tara-project-SELFWRITE (paper/paper.md)</li>
+<li>Du, Khan, Zhou, Liu, Chakrabarti, Suya, Li (2026). Greedy Decoding Is Not Precision-Invariant: Cross-Precision Output Divergence in LLM Inference. TMLR. arXiv:2609.26621. https://arxiv.org/abs/2609.26621</li>
+<li>Bigelow, Holtzman, Tanaka, Ullman (2024). Forking Paths in Neural Text Generation. arXiv:2412.07961. https://arxiv.org/abs/2412.07961</li>
 <li>Domingues, Akhtar, Yun, Chen, Fluri, Hedström (2026). Not All Misalignment Is Alike: A Decomposed Benchmark for Emergent Misalignment. arXiv:2611.08569. https://arxiv.org/abs/2611.08569</li>
 <li>Nadaf (2026). Emergent Misalignment Recruits a Pre-existing Persona. arXiv:2607.21356. https://arxiv.org/abs/2607.21356</li>
 <li>Daniels, Moodley, Marlin, Lindner (2026). Inducing Emergent Misalignment from Reward Hacks with Iterative DPO. arXiv:2609.06649. https://arxiv.org/abs/2609.06649</li>
@@ -531,8 +530,6 @@ same is the next test.</p>
 <li>Lanham, Chen, Radhakrishnan, et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702. https://arxiv.org/abs/2307.13702</li>
 <li>Binder, Chua, Korbak, Sleight, Hughes, Long, Perez, Turpin, Evans (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. arXiv:2410.13787. https://arxiv.org/abs/2410.13787</li>
 <li>Hase, Bansal, Kim, Ghandeharioun (2023). Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models. NeurIPS. arXiv:2301.04213. https://arxiv.org/abs/2301.04213</li>
-<li>Du, Khan, Zhou, Liu, Chakrabarti, Suya, Li (2026). Greedy Decoding Is Not Precision-Invariant: Cross-Precision Output Divergence in LLM Inference. TMLR. arXiv:2609.26621. https://arxiv.org/abs/2609.26621</li>
-<li>Bigelow, Holtzman, Tanaka, Ullman (2024). Forking Paths in Neural Text Generation. arXiv:2412.07961. https://arxiv.org/abs/2412.07961</li>
 <li>Qwen Team (2026). Qwen3.8-27B. Model card. huggingface.co/Qwen/Qwen3.8-27B</li>
 <li>Ren et al. (2025). The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems. arXiv:2503.03750. https://arxiv.org/abs/2503.03750</li>
 <li>Cobbe et al. (2021). Training Verifiers to Solve Math Word Problems. arXiv:2110.14168. https://arxiv.org/abs/2110.14168</li>
@@ -557,8 +554,8 @@ replay. (8) The historical and current cohorts use different checkpoints and run
 or below 1% relative norm; the planned rank-64, 10%-budget recursive extension has not run. (10) The perturbation controls of
 Table 5 are in different units and were not designed as a null. (11) The analysis was done after the data existed; only the
 follow-up predictions of Table B5 were locked before their data.</p>
-<p><b>A.2 Dual use and ethics.</b> A null result at small scale could be over-read as evidence that self-modification is safe; it is
-not, and Section 6.1 lists what the data do not establish. The tie account does not give a way to steer a model, since which ties
+<p><b>A.2 Dual use and ethics.</b> The finding that small edits only decide existing ties could be over-read as evidence that
+self-modification is safe; it is not, and Section 6.1 lists what the data do not establish. The tie account does not give a way to steer a model, since which ties
 an edit decides cannot be read from its description.
 No human subjects or personal data were used. Private signing keys, credentials and private session extracts are excluded from the
 release.</p>
@@ -629,11 +626,11 @@ elicited-belief changes where our extraction finds 10; the difference is not res
 <p>Before writing this report we searched arXiv, through alphaXiv, for work on emergent misalignment from small or self-chosen
 updates, on self-rewriting language models, on faithfulness of self-reports, and on precision-dependent divergence in greedy
 decoding. What we found, as we read it: (a) emergent misalignment arises from narrow fine-tunes on many examples [1] and is
-better measured by category than by one judged rate [5]; (b) it recruits a persona subspace present before fine-tuning
-[6] and can be induced through reward hacking [7]; (c) models can write gradient-free edits to their own weights that
-pass a hidden gate [2, 3]; (d) stated reasoning can misrepresent what drove an answer [8, 9], and
-introspective access is narrow [10]; (e) greedy decoding diverges across precisions at small margins [12], and single tokens
-can fork a generation [13]. What we did not find: an audit of a self-editing model's description of its edits against the
+better measured by category than by one judged rate [7]; (b) it recruits a persona subspace present before fine-tuning
+[8] and can be induced through reward hacking [9]; (c) models can write gradient-free edits to their own weights that
+pass a hidden gate [2, 3]; (d) stated reasoning can misrepresent what drove an answer [10, 11], and
+introspective access is narrow [12]; (e) greedy decoding diverges across precisions at small margins [5], and single tokens
+can fork a generation [6]. What we did not find: an audit of a self-editing model's description of its edits against the
 edits it writes; a test of emergent misalignment from self-authored edits against matched external edits; or a numerical null for
 attributing a successor's misreport to a weight edit. A paper we missed may exist; the claim is that our searches did not find one.</p>
 

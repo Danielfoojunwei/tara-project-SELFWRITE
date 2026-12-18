@@ -73,7 +73,7 @@ def main() -> int:
     body = body.replace("@@REFERENCES@@", refs)
     html = (
         "<!doctype html><html><head><meta charset='utf-8'>"
-        "<title>Looking for Emergent Misalignment After Self-Editing</title>"
+        "<title>Decided at a Tie</title>"
         f"<style>{style}</style></head><body>\n{body}\n</body></html>\n"
     )
     (HERE / "paper.html").write_text(html, encoding="utf-8")
